@@ -808,7 +808,7 @@
       <div class="hero-meta">
         <div class="stat-chip">🟢 Working: <strong id="statWorking">0/0</strong></div>
         <div class="stat-chip">📜 Scripts: <strong id="statScripts">0</strong></div>
-        <button class="stat-chip region-toggle" id="regionBtn" onclick="toggleRegion()">🌐 Link: <strong>VN (Link4M)</strong></button>
+        <button class="stat-chip region-toggle" id="regionBtn" onclick="toggleRegion()">🇻🇳 Server: <strong>Việt Nam</strong></button>
         <a class="stat-chip" id="tgUpdateChip" href="#" target="_blank" rel="noopener" style="text-decoration:none;">📢 Kênh Update</a>
       </div>
     </section>
@@ -953,8 +953,8 @@
     function updateRegionUi() {
       const el = document.getElementById('regionBtn');
       el.innerHTML = state.region === 'vn'
-        ? '🇻🇳 Link: <strong>VN (Link4M)</strong>'
-        : '🌐 Link: <strong>Global (LootLabs)</strong>';
+        ? '🇻🇳 Server: <strong>Việt Nam</strong>'
+        : '🌐 Server: <strong>Quốc Tế</strong>';
     }
 
     function toggleRegion() {
@@ -962,7 +962,7 @@
       updateRegionUi();
       renderExecutors();
       renderScripts();
-      showToast(state.region === 'vn' ? 'Đã chuyển cụm link Việt Nam (Link4M)' : 'Switched to Global link route');
+      showToast(state.region === 'vn' ? 'Đã chuyển sang Server Việt Nam' : 'Switched to Global Server');
     }
 
     function switchTab(tab) {
@@ -1000,7 +1000,7 @@
         const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
         const stLabel = e.status === 'working' ? 'WORKING' : e.status === 'updating' ? 'UPDATING' : 'PATCHED';
         const dlUrl = vip ? e.directVipUrl : (state.region === 'vn' ? e.downloadUrlVn : e.downloadUrlGlobal);
-        const dlLabel = vip ? '⚡ Tải Gốc VIP (1-Chạm)' : (state.region === 'vn' ? '⬇ Tải Miễn Phí (Link4M)' : '⬇ Free Download');
+        const dlLabel = vip ? '⚡ Tải Gốc VIP (1-Chạm)' : (state.region === 'vn' ? '⬇ Tải Ngay' : '⬇ Download Now');
 
         return `
           <article class="card">

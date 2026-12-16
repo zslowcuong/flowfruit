@@ -414,6 +414,122 @@
       cursor: pointer;
     }
 
+    /* Grouped Executor Sections (Delta X / Arceus X / Android / Fix Lag / iOS) */
+    .exec-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .exec-brand-box {
+      background: rgba(10, 17, 32, 0.88);
+      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .exec-brand-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .exec-brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .exec-brand-title span {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .exec-subgroup {
+      margin-bottom: 18px;
+    }
+    .exec-subgroup:last-child { margin-bottom: 0; }
+    .exec-sub-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+    }
+    .exec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exec-row {
+      background: rgba(15, 25, 45, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.18s ease;
+    }
+    .exec-row:hover {
+      border-color: var(--border-hover);
+      background: rgba(19, 32, 58, 0.96);
+      transform: translateY(-1px);
+    }
+    .exec-row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+    .exec-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #111c33, #1e293b);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #7dd3fc;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .exec-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .exec-row-info { min-width: 0; }
+    .exec-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .exec-row-name { font-size: 15px; font-weight: 800; color: #fff; }
+    .exec-row-ver { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .exec-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .exec-row { flex-direction: column; align-items: stretch; }
+      .exec-row-actions { width: 100%; }
+      .exec-row-actions .btn { flex: 1; }
+    }
+
     /* Cards Grid */
     .grid {
       display: grid;
@@ -1125,25 +1241,34 @@
         <div class="filter-chips" id="platformFilters">
           <button class="chip active" data-platform="all">Tất cả</button>
           <button class="chip" data-platform="Android">🤖 Android</button>
-          <button class="chip" data-platform="PC">💻 PC Windows</button>
+          <button class="chip" data-platform="Android Fix Lag">🚀 Fix Lag</button>
           <button class="chip" data-platform="iOS">🍎 iOS (IPA)</button>
+          <button class="chip" data-platform="PC">💻 PC Windows</button>
         </div>
         <label class="toggle-nokey">
           <input type="checkbox" id="onlyWorkingToggle" />
-          Chỉ hiện 🟢 Working
+          Chỉ hiện 🟢 Đang hoạt động
         </label>
       </div>
-      <div class="grid" id="executorsGrid"></div>
+      <div class="exec-groups" id="executorsGrid"></div>
     </section>
 
     <!-- TAB 2: SCRIPTS -->
     <section id="panel-scripts" class="hidden">
-      <div class="filter-bar">
-        <div class="filter-chips" id="gameFilters"></div>
+      <div class="filter-bar" style="margin-bottom:10px;">
+        <div class="filter-chips" id="scriptPlatformFilters">
+          <button class="chip active" data-splatform="all">📱 Tất cả thiết bị</button>
+          <button class="chip" data-splatform="Android">🤖 Script Android</button>
+          <button class="chip" data-splatform="iOS">🍎 Script iOS</button>
+          <button class="chip" data-splatform="PC">💻 Script PC</button>
+        </div>
         <label class="toggle-nokey">
           <input type="checkbox" id="onlyNoKeyToggle" />
           Chỉ hiện No Key
         </label>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-chips" id="gameFilters"></div>
       </div>
       <div class="grid" id="scriptsGrid"></div>
     </section>
@@ -1325,6 +1450,7 @@
       scripts: [],
       tab: 'executors',
       platform: 'all',
+      scriptPlatform: 'all',
       onlyWorking: false,
       game: 'all',
       onlyNoKey: false,
@@ -1401,53 +1527,107 @@
     }
 
     function renderExecutors() {
-      const grid = document.getElementById('executorsGrid');
+      const container = document.getElementById('executorsGrid');
       const q = state.query.toLowerCase();
       const list = state.executors.filter(e => {
-        if (state.platform !== 'all' && e.platform !== state.platform) return false;
+        const sub = e.subGroup || e.platform || 'Android';
+        if (state.platform !== 'all') {
+          if (state.platform === 'Android Fix Lag') {
+            if (sub !== 'Android Fix Lag') return false;
+          } else if (state.platform === 'Android') {
+            if (e.platform !== 'Android') return false;
+          } else if (e.platform !== state.platform) {
+            return false;
+          }
+        }
         if (state.onlyWorking && e.status !== 'working') return false;
-        if (q && !(e.name + ' ' + e.platform + ' ' + e.version + ' ' + e.highlights.join(' ')).toLowerCase().includes(q)) return false;
+        if (q && !(e.name + ' ' + (e.group || '') + ' ' + sub + ' ' + e.platform + ' ' + e.version + ' ' + (e.highlights || []).join(' ')).toLowerCase().includes(q)) return false;
         return true;
       });
 
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state">Không tìm thấy Executor phù hợp. Thử xóa bộ lọc hoặc từ khóa tìm kiếm.</div>';
+        container.innerHTML = '<div class="empty-state">Không tìm thấy Executor phù hợp. Thử xóa bộ lọc hoặc từ khóa tìm kiếm.</div>';
         return;
       }
 
-      const vip = isVipActive();
-      grid.innerHTML = list.map(e => {
-        const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
-        const stLabel = e.status === 'working' ? 'WORKING' : e.status === 'updating' ? 'UPDATING' : 'PATCHED';
-        const dlUrl = vip ? e.directVipUrl : (state.region === 'vn' ? e.downloadUrlVn : e.downloadUrlGlobal);
-        const dlLabel = vip ? '⚡ Tải Gốc VIP (1-Chạm)' : (state.region === 'vn' ? '⬇ Tải Ngay' : '⬇ Download Now');
+      // Group logically by Brand (Delta X, Arceus X, ...) -> SubGroup (Android, Android Fix Lag, iOS, PC)
+      const byBrand = new Map();
+      list.forEach(e => {
+        const brand = e.group || e.name.split(' ')[0] || 'Khác';
+        const sub = e.subGroup || (e.platform === 'PC' ? 'PC Windows' : e.platform) || 'Android';
+        if (!byBrand.has(brand)) byBrand.set(brand, new Map());
+        const subMap = byBrand.get(brand);
+        if (!subMap.has(sub)) subMap.set(sub, []);
+        subMap.get(sub).push(e);
+      });
 
-        return `
-          <article class="card">
-            ${e.imageUrl ? `<div class="card-cover"><img src="${escapeHtml(e.imageUrl)}" alt="${escapeHtml(e.name)}" loading="lazy" /></div>` : ''}
-            <div class="card-top">
-              <div class="card-title-wrap">
-                <div class="card-title">${escapeHtml(e.name)}</div>
-                <div class="card-sub">${escapeHtml(e.platform)} · ${escapeHtml(e.version)} · ${escapeHtml(e.size)}</div>
-              </div>
-              <span class="status-badge ${stClass}"><span class="status-dot"></span>${stLabel}</span>
+      const subOrder = ['Android', 'Android Fix Lag', 'iOS', 'PC Windows'];
+      const subLabels = {
+        'Android': '🤖 Phiên Bản Android (APK)',
+        'Android Fix Lag': '🚀 Phiên Bản Android Fix Lag (Siêu Nhẹ)',
+        'iOS': '🍎 Phiên Bản iOS (IPA — ESign / Scarlet)',
+        'PC Windows': '💻 Phiên Bản PC Windows'
+      };
+
+      const vip = isVipActive();
+      let html = '';
+      byBrand.forEach((subMap, brand) => {
+        const orderedSubs = [...subMap.keys()].sort((a, b) => {
+          const ia = subOrder.indexOf(a);
+          const ib = subOrder.indexOf(b);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+        const totalInBrand = orderedSubs.reduce((acc, k) => acc + subMap.get(k).length, 0);
+
+        html += `
+          <div class="exec-brand-box">
+            <div class="exec-brand-head">
+              <div class="exec-brand-title">⚡ Tải <span>${escapeHtml(brand)}</span> Mới Nhất</div>
+              <span class="tag mint">${totalInBrand} phiên bản</span>
             </div>
-            <div class="meta-row">
-              ${e.badge ? `<span class="tag mint">${escapeHtml(e.badge)}</span>` : ''}
-              <span class="tag purple">${escapeHtml(e.unc)}</span>
-              <span class="tag">${escapeHtml(e.keySystem)}</span>
-              <span class="tag">🕒 ${escapeHtml(e.updatedAt)}</span>
-            </div>
-            <ul class="feature-list">
-              ${e.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
-            </ul>
-            <div class="card-actions">
-              <a class="btn btn-primary" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlLabel}</a>
-              ${!vip ? `<button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Tải không vượt link">👑 VIP</button>` : ''}
-            </div>
-          </article>
+            ${orderedSubs.map(sub => {
+              const rows = subMap.get(sub);
+              return `
+                <div class="exec-subgroup">
+                  <div class="exec-sub-title">${subLabels[sub] || escapeHtml(sub)}</div>
+                  <div class="exec-rows">
+                    ${rows.map(e => {
+                      const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
+                      const stLabel = e.status === 'working' ? 'Đang hoạt động' : e.status === 'updating' ? 'Đang cập nhật' : 'Bảo trì';
+                      const dlUrl = vip ? e.directVipUrl : (state.region === 'vn' ? e.downloadUrlVn : e.downloadUrlGlobal);
+                      const dlLabel = vip ? '⚡ Tải Gốc VIP' : (state.region === 'vn' ? '⬇ Tải Xuống' : '⬇ Download');
+                      const initials = (e.name || 'EX').slice(0, 2).toUpperCase();
+                      return `
+                        <div class="exec-row">
+                          <div class="exec-row-left">
+                            <div class="exec-icon">
+                              ${e.imageUrl ? `<img src="${escapeHtml(e.imageUrl)}" alt="${escapeHtml(e.name)}" loading="lazy" />` : escapeHtml(initials)}
+                            </div>
+                            <div class="exec-row-info">
+                              <div class="exec-row-top">
+                                <span class="exec-row-name">${escapeHtml(e.name)}</span>
+                                <span class="status-badge ${stClass}"><span class="status-dot"></span>${stLabel}</span>
+                                ${e.badge ? `<span class="tag purple">${escapeHtml(e.badge)}</span>` : ''}
+                              </div>
+                              <div class="exec-row-ver">${escapeHtml(e.version)}${e.size ? ' · ' + escapeHtml(e.size) : ''}${e.unc ? ' · ' + escapeHtml(e.unc) : ''}</div>
+                            </div>
+                          </div>
+                          <div class="exec-row-actions">
+                            <a class="btn btn-primary" style="flex:none; min-width:132px;" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlLabel}</a>
+                            ${!vip ? `<button class="btn btn-vip" style="flex:none;" onclick="switchTab('vip')" title="Tải gốc 1 chạm không vượt link">👑 VIP</button>` : ''}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
         `;
-      }).join('');
+      });
+
+      container.innerHTML = html;
     }
 
     function renderGameFilters() {
@@ -1468,6 +1648,8 @@
       const grid = document.getElementById('scriptsGrid');
       const q = state.query.toLowerCase();
       const list = state.scripts.filter(s => {
+        const plats = Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC'];
+        if (state.scriptPlatform !== 'all' && !plats.includes(state.scriptPlatform)) return false;
         if (state.game !== 'all' && s.game !== state.game) return false;
         if (state.onlyNoKey && s.keyRequired) return false;
         if (q && !(s.title + ' ' + s.game + ' ' + s.tags.join(' ') + ' ' + s.features.join(' ')).toLowerCase().includes(q)) return false;
@@ -1494,6 +1676,7 @@
               <span class="tag ${vip ? 'mint' : (s.keyRequired ? 'amber' : 'mint')}">${vip ? 'VIP UNLOCKED' : (s.keyRequired ? 'KEY 24H' : 'NO KEY')}</span>
             </div>
             <div class="meta-row">
+              ${(Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC']).map(p => `<span class="tag purple">${p === 'Android' ? '🤖 Android' : p === 'iOS' ? '🍎 iOS' : '💻 PC'}</span>`).join('')}
               ${s.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
             </div>
             <ul class="feature-list">
@@ -1859,9 +2042,9 @@
     async function init() {
       try {
         const [cfg, ex, sc] = await Promise.all([
-          fetch('config.json?v=4').then(r => r.json()),
-          fetch('executors.json?v=4').then(r => r.json()),
-          fetch('scripts.json?v=4').then(r => r.json())
+          fetch('config.json?v=5').then(r => r.json()),
+          fetch('executors.json?v=5').then(r => r.json()),
+          fetch('scripts.json?v=5').then(r => r.json())
         ]);
         state.config = cfg;
         const liveCatalog = await fetch(`${cfg.apiBase || 'https://bio-seven-nu.vercel.app/api/flowfruit'}?action=catalog`).then(r => r.json()).catch(() => ({}));
@@ -1923,6 +2106,15 @@
         btn.classList.add('active');
         state.platform = btn.dataset.platform;
         renderExecutors();
+      };
+    });
+
+    document.getElementById('scriptPlatformFilters').querySelectorAll('.chip').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('scriptPlatformFilters').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.scriptPlatform = btn.dataset.splatform;
+        renderScripts();
       };
     });
 

@@ -322,14 +322,27 @@
       <div class="form-grid">
         <div class="field">
           <label>Tên Executor *</label>
-          <input id="ex_name" class="input" placeholder="VD: Delta X" />
+          <input id="ex_name" class="input" placeholder="VD: Delta X Quốc Tế Fix" />
+        </div>
+        <div class="field">
+          <label>Nhóm Hãng (Group)</label>
+          <input id="ex_group" class="input" placeholder="VD: Delta X, Arceus X, Codex &amp; Cryptic" />
         </div>
         <div class="field">
           <label>Nền tảng</label>
           <select id="ex_platform" class="input">
             <option value="Android">Android</option>
-            <option value="PC">PC</option>
             <option value="iOS">iOS</option>
+            <option value="PC">PC</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phân mục hiển thị</label>
+          <select id="ex_subGroup" class="input">
+            <option value="Android">🤖 Android (APK)</option>
+            <option value="Android Fix Lag">🚀 Android Fix Lag</option>
+            <option value="iOS">🍎 iOS (IPA)</option>
+            <option value="PC Windows">💻 PC Windows</option>
           </select>
         </div>
         <div class="field">
@@ -433,6 +446,14 @@
         <div class="field">
           <label>Tags (cách nhau bằng dấu phẩy)</label>
           <input id="sc_tags" class="input" placeholder="No Key, Full Tiếng Việt, Mobile OK" />
+        </div>
+        <div class="field full">
+          <label>Hỗ trợ nền tảng (Phân luồng Android / iOS / PC)</label>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; padding:8px 12px; background:#060b16; border:1px solid var(--border); border-radius:12px; font-size:13px; font-weight:700;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_android" checked /> 🤖 Android</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_ios" checked /> 🍎 iOS</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_pc" checked /> 💻 PC</label>
+          </div>
         </div>
 
         <div class="field full">
@@ -685,8 +706,9 @@
       adminState.editingIndex = -1;
       if (adminState.tab === 'executors') {
         document.getElementById('execModalTitle').textContent = '➕ Thêm Executor Mới';
-        ['ex_name','ex_version','ex_unc','ex_keySystem','ex_size','ex_badge','ex_imageUrl','ex_highlights','ex_dlVn','ex_dlGlobal','ex_dlVip'].forEach(id => document.getElementById(id).value = '');
+        ['ex_name','ex_group','ex_version','ex_unc','ex_keySystem','ex_size','ex_badge','ex_imageUrl','ex_highlights','ex_dlVn','ex_dlGlobal','ex_dlVip'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('ex_platform').value = 'Android';
+        document.getElementById('ex_subGroup').value = 'Android';
         document.getElementById('ex_status').value = 'working';
         previewImg('ex_imageUrl', 'ex_imgPrev');
         document.getElementById('execModal').classList.add('open');
@@ -694,6 +716,9 @@
         document.getElementById('scriptModalTitle').textContent = '➕ Thêm Script Mới';
         ['sc_title','sc_game','sc_id','sc_tags','sc_imageUrl','sc_features','sc_code','sc_dlVn','sc_dlGlobal'].forEach(id => document.getElementById(id).value = '');
         document.getElementById('sc_keyReq').value = 'false';
+        document.getElementById('sc_plat_android').checked = true;
+        document.getElementById('sc_plat_ios').checked = true;
+        document.getElementById('sc_plat_pc').checked = true;
         previewImg('sc_imageUrl', 'sc_imgPrev');
         document.getElementById('scriptModal').classList.add('open');
       }
@@ -704,7 +729,9 @@
       const e = adminState.executors[i];
       document.getElementById('execModalTitle').textContent = '✏️ Sửa Executor: ' + e.name;
       document.getElementById('ex_name').value = e.name || '';
+      document.getElementById('ex_group').value = e.group || '';
       document.getElementById('ex_platform').value = e.platform || 'Android';
+      document.getElementById('ex_subGroup').value = e.subGroup || (e.platform === 'PC' ? 'PC Windows' : e.platform) || 'Android';
       document.getElementById('ex_version').value = e.version || '';
       document.getElementById('ex_status').value = e.status || 'working';
       document.getElementById('ex_unc').value = e.unc || '';
@@ -726,6 +753,8 @@
       const prev = adminState.editingIndex >= 0 ? adminState.executors[adminState.editingIndex] : {};
       const item = {
         id: prev.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36).slice(-3),
+        group: document.getElementById('ex_group').value.trim() || name.split(' ').slice(0, 2).join(' '),
+        subGroup: document.getElementById('ex_subGroup').value || 'Android',
         name,
         platform: document.getElementById('ex_platform').value,
         version: document.getElementById('ex_version').value.trim() || 'Latest',
@@ -758,6 +787,10 @@
       document.getElementById('sc_id').value = s.id || '';
       document.getElementById('sc_keyReq').value = String(Boolean(s.keyRequired));
       document.getElementById('sc_tags').value = (s.tags || []).join(', ');
+      const plats = Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC'];
+      document.getElementById('sc_plat_android').checked = plats.includes('Android');
+      document.getElementById('sc_plat_ios').checked = plats.includes('iOS');
+      document.getElementById('sc_plat_pc').checked = plats.includes('PC');
       document.getElementById('sc_imageUrl').value = s.imageUrl || '';
       document.getElementById('sc_features').value = (s.features || []).join('\n');
       document.getElementById('sc_code').value = s.code || '';
@@ -774,6 +807,10 @@
       const prev = adminState.editingIndex >= 0 ? adminState.scripts[adminState.editingIndex] : {};
       let slugId = document.getElementById('sc_id').value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
       if (!slugId) slugId = (game.slice(0,2) + '-' + title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0, 32);
+      const platforms = [];
+      if (document.getElementById('sc_plat_android').checked) platforms.push('Android');
+      if (document.getElementById('sc_plat_ios').checked) platforms.push('iOS');
+      if (document.getElementById('sc_plat_pc').checked) platforms.push('PC');
       const item = {
         id: slugId,
         title,
@@ -781,6 +818,7 @@
         gameSlug: game.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
         badge: prev.badge || 'NEW',
         keyRequired: document.getElementById('sc_keyReq').value === 'true',
+        platforms: platforms.length ? platforms : ['Android', 'iOS', 'PC'],
         tags: document.getElementById('sc_tags').value.split(',').map(x => x.trim()).filter(Boolean),
         imageUrl: document.getElementById('sc_imageUrl').value.trim(),
         updatedAt: new Date().toLocaleDateString('vi-VN'),

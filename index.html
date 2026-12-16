@@ -642,6 +642,181 @@
       margin: 6px 0 10px;
     }
 
+    /* Roblox-Community 3-Step Script Unlock Gate Modal */
+    .gate-modal {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(165deg, #0b162d 0%, #070d1b 55%, #110d24 100%);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 36px rgba(56, 189, 248, 0.18);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .gate-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .gate-game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.24));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .gate-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.28;
+    }
+    .gate-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .gate-close:hover { background: rgba(244, 63, 94, 0.22); color: #fff; border-color: rgba(244, 63, 94, 0.45); }
+
+    .gate-progress-wrap {
+      margin: 12px 0 14px;
+    }
+    .gate-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .gate-progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .gate-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #36e2c6, #38bdf8, #00ff66);
+      box-shadow: 0 0 12px rgba(54, 226, 198, 0.7);
+      transition: width 0.35s ease;
+    }
+
+    .gate-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gate-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      transition: all 0.2s ease;
+    }
+    .gate-step.tiktok { border-color: rgba(236, 72, 153, 0.35); }
+    .gate-step.youtube { border-color: rgba(239, 68, 68, 0.38); }
+    .gate-step.telegram { border-color: rgba(56, 189, 248, 0.38); }
+    .gate-step.done {
+      border-color: rgba(0, 255, 102, 0.52);
+      background: rgba(5, 46, 22, 0.42);
+    }
+
+    .gate-step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gate-step-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .gate-step.tiktok .gate-step-icon { background: linear-gradient(135deg, #ec4899, #06b6d4); color: #fff; }
+    .gate-step.youtube .gate-step-icon { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    .gate-step.telegram .gate-step-icon { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; }
+    .gate-step.done .gate-step-icon { background: linear-gradient(135deg, #22c55e, #10b981); color: #052e16; }
+
+    .gate-step-text { min-width: 0; }
+    .gate-step-title { font-size: 13px; font-weight: 800; color: #fff; }
+    .gate-step-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; font-weight: 600; }
+
+    .gate-step-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      transition: all 0.18s ease;
+    }
+    .gate-step-btn:hover { filter: brightness(1.15); }
+    .gate-step-btn.waiting {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde047;
+      border-color: rgba(245, 158, 11, 0.48);
+      cursor: wait;
+    }
+    .gate-step-btn.done {
+      background: rgba(34, 197, 94, 0.22);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.5);
+      cursor: default;
+    }
+
+    .gate-vip-strip {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #fef08a;
+      font-weight: 700;
+    }
+
     .card-actions {
       margin-top: auto;
       display: flex;
@@ -975,6 +1150,83 @@
     <div>© 2026 <strong>FlowFruit</strong> — Powered by Flow Ecosystem.</div>
   </footer>
 
+  <!-- Roblox-Style Direct Script Unlock Gate Modal (?script=...) -->
+  <div class="modal-backdrop" id="scriptGateModal">
+    <div class="gate-modal">
+      <div class="gate-header">
+        <div>
+          <div class="gate-game-pill" id="gateGameBadge">🎮 BLOX FRUITS · NO KEY</div>
+          <div class="gate-title" id="gateScriptTitle">RealKid Hub</div>
+        </div>
+        <button class="gate-close" onclick="closeScriptGate()" title="Đóng">✕</button>
+      </div>
+
+      <ul class="feature-list" id="gateFeatures" style="margin-bottom:12px;"></ul>
+
+      <!-- VIP Instant Code View (shown only when VIP is active) -->
+      <div id="gateVipUnlocked" class="hidden">
+        <div class="pay-status paid" style="margin-bottom:10px;">👑 FlowFruit VIP Keyless — Bỏ qua toàn bộ nhiệm vụ &amp; mở khóa trực tiếp!</div>
+        <div class="code-box" id="gateVipCode" style="max-height:110px; margin-bottom:12px;"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="copyGateVipScript()">📋 Copy Script Ngay (VIP 1-Chạm)</button>
+      </div>
+
+      <!-- Free 3-Step Social Unlock View -->
+      <div id="gateFreeWrap">
+        <div class="gate-progress-wrap">
+          <div class="gate-progress-top">
+            <span>🔓 Xác nhận cộng đồng để mở khóa Script</span>
+            <span id="gateProgressLabel" style="color:#36e2c6;">0/3 bước</span>
+          </div>
+          <div class="gate-progress-bar">
+            <div class="gate-progress-fill" id="gateProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="gate-steps">
+          <div class="gate-step tiktok" id="step-tiktok">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">🎵</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-tiktok">1. Follow TikTok</div>
+                <div class="gate-step-sub">Bấm theo dõi &amp; đợi xác nhận 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-tiktok" onclick="runSocialStep('tiktok')">Thực hiện</button>
+          </div>
+
+          <div class="gate-step youtube" id="step-youtube">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">▶</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-youtube">2. Đăng ký kênh YouTube</div>
+                <div class="gate-step-sub">Bấm đăng ký kênh &amp; đợi xác nhận 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-youtube" onclick="runSocialStep('youtube')">Thực hiện</button>
+          </div>
+
+          <div class="gate-step telegram" id="step-telegram">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">✈</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-telegram">3. Vào Telegram FlowFruit (Thông báo)</div>
+                <div class="gate-step-sub">Tham gia kênh nhận bản update &amp; đợi 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-telegram" onclick="runSocialStep('telegram')">Thực hiện</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="gateFinalBtn" style="width:100%; padding:13px;" disabled onclick="proceedGateDownload()">🔒 Hoàn thành 3 bước trên để mở khóa Script (0/3)</button>
+
+        <div class="gate-vip-strip">
+          <span>👑 Muốn tải thẳng không cần làm bước?</span>
+          <button class="btn btn-vip" style="flex:none; padding:7px 12px; font-size:11.5px;" onclick="closeScriptGate(); switchTab('vip');">Mở VIP 15K</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- VIP Activation Modal -->
   <div class="modal-backdrop" id="vipModal">
     <div class="modal">
@@ -1050,7 +1302,10 @@
       vipKey: localStorage.getItem('flowfruit_vip_key') || '',
       vipMeta: null,
       activeOrder: null,
-      pollTimer: null
+      pollTimer: null,
+      activeScript: null,
+      socialDone: JSON.parse(localStorage.getItem('flowfruit_social_done') || '{}'),
+      socialTimers: {}
     };
 
     // Scroll progress bar
@@ -1220,8 +1475,8 @@
             <div class="card-actions">
               ${vip
                 ? `<button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script (VIP 1-Chạm)</button>`
-                : `<a class="btn btn-primary" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlBtnLabel}</a>
-                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Mở khóa toàn bộ Script &amp; Executor không vượt link">👑 VIP</button>`
+                : `<button class="btn btn-primary" onclick="openScriptGate('${escapeHtml(s.id)}')">${dlBtnLabel}</button>
+                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Mở khóa toàn bộ Script &amp; Executor không cần làm bước">👑 VIP</button>`
               }
             </div>
           </article>
@@ -1245,12 +1500,132 @@
 
     function copyScript(id) {
       if (!isVipActive()) {
-        switchTab('vip');
+        openScriptGate(id);
         return;
       }
       const s = state.scripts.find(x => x.id === id);
       if (!s) return;
       copyText(s.code, s.title);
+    }
+
+    function openScriptGate(scriptId) {
+      const s = state.scripts.find(x => x.id === scriptId);
+      if (!s) return;
+      state.activeScript = s;
+      // Keep direct shareable URL (?script=...) in address bar
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.set('script', s.id);
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+
+      document.getElementById('gateGameBadge').textContent = `🎮 ${s.game} · ${s.keyRequired ? 'KEY 24H' : 'NO KEY'}`;
+      document.getElementById('gateScriptTitle').textContent = s.title;
+      document.getElementById('gateFeatures').innerHTML = s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('');
+
+      const soc = (state.config && state.config.social) || {};
+      document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
+      document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
+      document.getElementById('lbl-telegram').textContent = '3. ' + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
+
+      const vip = isVipActive();
+      document.getElementById('gateVipUnlocked').classList.toggle('hidden', !vip);
+      document.getElementById('gateFreeWrap').classList.toggle('hidden', vip);
+      if (vip) {
+        document.getElementById('gateVipCode').textContent = s.code;
+      } else {
+        refreshGateStepsUi();
+      }
+      document.getElementById('scriptGateModal').classList.add('open');
+    }
+
+    function closeScriptGate() {
+      document.getElementById('scriptGateModal').classList.remove('open');
+      const nextUrl = new URL(location.href);
+      if (nextUrl.searchParams.has('script')) {
+        nextUrl.searchParams.delete('script');
+        history.replaceState(null, '', nextUrl.pathname + (nextUrl.search || '') + '#' + state.tab);
+      }
+    }
+
+    function copyGateVipScript() {
+      if (state.activeScript) copyText(state.activeScript.code, state.activeScript.title);
+    }
+
+    function refreshGateStepsUi() {
+      const keys = ['tiktok', 'youtube', 'telegram'];
+      let doneCount = 0;
+      keys.forEach(k => {
+        const done = Boolean(state.socialDone[k]);
+        if (done) doneCount++;
+        const row = document.getElementById('step-' + k);
+        const btn = document.getElementById('btn-' + k);
+        if (!row || !btn) return;
+        row.classList.toggle('done', done);
+        if (done) {
+          btn.className = 'gate-step-btn done';
+          btn.textContent = '✓ Đã xác nhận';
+          btn.disabled = true;
+        } else if (!state.socialTimers[k]) {
+          btn.className = 'gate-step-btn';
+          btn.textContent = 'Thực hiện';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('gateProgressLabel').textContent = `${doneCount}/3 bước`;
+      document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / 3) * 100)}%`;
+
+      const finalBtn = document.getElementById('gateFinalBtn');
+      if (doneCount >= 3) {
+        finalBtn.disabled = false;
+        finalBtn.textContent = '🚀 Mở Khóa & Lấy Script Ngay';
+      } else {
+        finalBtn.disabled = true;
+        finalBtn.textContent = `🔒 Hoàn thành 3 bước trên để mở khóa Script (${doneCount}/3)`;
+      }
+    }
+
+    function runSocialStep(stepKey) {
+      if (state.socialDone[stepKey] || state.socialTimers[stepKey]) return;
+      const soc = (state.config && state.config.social) || {};
+      const tg = (state.config && state.config.telegram) || {};
+      const urls = {
+        tiktok: soc.tiktok || 'https://www.tiktok.com/@xxd5974',
+        youtube: soc.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
+        telegram: tg.updateChannel || 'https://t.me/FlowFruitUpdate'
+      };
+      window.open(urls[stepKey], '_blank', 'noopener');
+
+      let left = Number(soc.waitSeconds || 8);
+      const btn = document.getElementById('btn-' + stepKey);
+      btn.className = 'gate-step-btn waiting';
+      btn.disabled = true;
+      btn.textContent = `⏳ Chờ ${left}s...`;
+
+      state.socialTimers[stepKey] = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(state.socialTimers[stepKey]);
+          delete state.socialTimers[stepKey];
+          state.socialDone[stepKey] = true;
+          localStorage.setItem('flowfruit_social_done', JSON.stringify(state.socialDone));
+          refreshGateStepsUi();
+          showToast('✓ Đã xác nhận xong bước ' + stepKey.toUpperCase());
+        } else {
+          btn.textContent = `⏳ Chờ ${left}s...`;
+        }
+      }, 1000);
+    }
+
+    function proceedGateDownload() {
+      if (!state.activeScript) return;
+      const doneAll = ['tiktok', 'youtube', 'telegram'].every(k => Boolean(state.socialDone[k]));
+      if (!doneAll && !isVipActive()) {
+        showToast('Vui lòng hoàn thành đủ 3 bước xác nhận trước');
+        return;
+      }
+      const s = state.activeScript;
+      const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
+      window.open(dlUrl, '_blank', 'noopener');
     }
 
     function renderVipPlans() {
@@ -1483,8 +1858,16 @@
           verifyKeyWithServer(state.vipKey, true);
         }
 
-        const hash = (location.hash || '').replace('#', '');
-        if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
+        // Direct deep-link support: ?script=bf-realkid-hub opens that exact script gate immediately
+        const params = new URLSearchParams(location.search);
+        const directScriptId = params.get('script');
+        if (directScriptId && state.scripts.some(x => x.id === directScriptId)) {
+          switchTab('scripts');
+          openScriptGate(directScriptId);
+        } else {
+          const hash = (location.hash || '').replace('#', '');
+          if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
+        }
       } catch (err) {
         document.getElementById('tickerText').textContent = 'Lỗi tải dữ liệu JSON — vui lòng chạy qua web server hoặc GitHub Pages.';
         console.error(err);
@@ -1532,6 +1915,9 @@
     });
     document.getElementById('payModal').addEventListener('click', e => {
       if (e.target.id === 'payModal') closePayModal();
+    });
+    document.getElementById('scriptGateModal').addEventListener('click', e => {
+      if (e.target.id === 'scriptGateModal') closeScriptGate();
     });
 
     init();

@@ -4,6 +4,14 @@
   "version": "1.1.0",
   "updatedAt": "2026-12-17",
   "apiBase": "https://bio-seven-nu.vercel.app/api/flowfruit",
+  "social": {
+    "tiktok": "https://www.tiktok.com/@xxd5974",
+    "tiktokLabel": "Follow TikTok (@xxd5974)",
+    "youtube": "https://www.youtube.com/@ZenoTV_Roblox",
+    "youtubeLabel": "Đăng ký kênh YouTube (@ZenoTV_Roblox)",
+    "telegramLabel": "Vào nhóm Telegram FlowFruit (Thông báo)",
+    "waitSeconds": 8
+  },
   "telegram": {
     "updateChannel": "https://t.me/FlowFruitUpdate",
     "chatGroup": "https://t.me/FlowFruitChat",

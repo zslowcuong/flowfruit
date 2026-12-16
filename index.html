@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>FlowFruit — Kho Script Roblox &amp; Executor Android/PC Cập Nhật Nhanh Nhất</title>
+  <meta name="description" content="FlowFruit Hub — Tải Executor Delta X, Codex, Cryptic, Arceus X, Solara mới nhất (Working 24/7) và kho Script Blox Fruits, Fisch, Dead Rails, Anime Vanguards No Key 1 chạm." />
+  <meta name="theme-color" content="#060a12" />
+  <meta property="og:title" content="FlowFruit — Script Vault &amp; Executor Hub" />
+  <meta property="og:description" content="Kho Script No Key &amp; Executor cập nhật nhanh nhất chuẩn hệ sinh thái Flow." />
+  <meta property="og:image" content="assets/flowfruit_logo.png" />
+  <link rel="icon" type="image/png" href="assets/flowfruit_logo_dark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #060a12;
+      --bg-surface: #0a1120;
+      --bg-card: rgba(13, 22, 38, 0.88);
+      --bg-glass: rgba(15, 23, 42, 0.92);
+      --brand-mint: #36e2c6;
+      --brand-cyan: #38bdf8;
+      --brand-blue: #3b82f6;
+      --brand-purple: #8b5cf6;
+      --brand-violet: #a855f7;
+      --neon-green: #00ff66;
+      --neon-amber: #f59e0b;
+      --neon-red: #f43f5e;
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --font-main: 'Montserrat', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --grad-brand: linear-gradient(135deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(54, 226, 198, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.07) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Top Neon Scroll Progress Bar (zslowcuong signature) */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 80%, #ec4899 100%);
+      z-index: 9999;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      transition: width 0.1s ease-out;
+    }
+
+    /* Sticky Glassmorphic Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 11px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .nav-brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .nav-brand-title span {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-actions::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      color: #fff;
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .nav-pill.vip-btn {
+      color: #fef08a;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.18));
+    }
+    .nav-pill.vip-btn.unlocked {
+      color: #052e16;
+      background: linear-gradient(135deg, #36e2c6, #00ff66);
+      border-color: transparent;
+    }
+
+    /* Ticker bar */
+    .ticker-bar {
+      background: linear-gradient(90deg, rgba(54, 226, 198, 0.1), rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.12));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .ticker-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 20px 12px 26px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.6vw, 44px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .grad {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 22px;
+      color: var(--text-sub);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* Search & Quick Controls */
+    .search-wrap {
+      max-width: 640px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 48px 14px 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(13, 22, 38, 0.92);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-sub);
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .search-clear.show { display: inline-flex; }
+
+    /* Hero Stats + Region */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .stat-chip strong { color: #fff; }
+
+    .region-toggle {
+      cursor: pointer;
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+    .region-toggle:hover { background: rgba(56, 189, 248, 0.14); }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(13, 22, 38, 0.85);
+      color: var(--text-sub);
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-hover);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--grad-brand);
+      color: #04101d;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      font-weight: 800;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-sub);
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { color: #fff; border-color: var(--border-hover); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--brand-cyan);
+      color: #e0f2fe;
+    }
+
+    .toggle-nokey {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-nokey input {
+      accent-color: var(--brand-mint);
+      width: 16px; height: 16px;
+      cursor: pointer;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap { min-width: 0; }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-working {
+      background: rgba(0, 255, 102, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(0, 255, 102, 0.35);
+    }
+    .status-updating {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .status-patched {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+    .tag.mint { color: #5eead4; border-color: rgba(54, 226, 198, 0.3); background: rgba(54, 226, 198, 0.09); }
+    .tag.purple { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.32); background: rgba(139, 92, 246, 0.11); }
+    .tag.amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.11); }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .feature-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--brand-cyan);
+      font-weight: 800;
+    }
+
+    /* Code Preview Box */
+    .code-box {
+      background: #040811;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #7dd3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad-brand);
+      color: #04101d;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-vip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(168, 85, 247, 0.22));
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .btn-vip:hover { background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(168, 85, 247, 0.34)); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .btn-ghost:hover { border-color: var(--border-hover); background: rgba(56, 189, 248, 0.12); }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* VIP Pricing Section */
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .vip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .vip-card.popular {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(16, 30, 54, 0.96) 0%, rgba(13, 22, 38, 0.94) 100%);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.15);
+    }
+
+    .vip-ribbon {
+      position: absolute;
+      top: 14px; right: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--grad-brand);
+      color: #04101d;
+    }
+
+    .vip-price {
+      font-size: 30px;
+      font-weight: 900;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .vip-price span {
+      font-size: 13px;
+      font-weight: 600;
+      -webkit-text-fill-color: var(--text-sub);
+    }
+
+    /* Subtle 1-way Cross Promo Banner to FlowEngine */
+    .cross-promo {
+      margin-top: 42px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(13, 22, 38, 0.92), rgba(22, 18, 46, 0.9));
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cross-promo h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .cross-promo p { font-size: 13px; color: var(--text-sub); max-width: 680px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 24px 18px 36px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-links a:hover { color: var(--brand-cyan); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #0c1424;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .modal p { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.5; }
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: #060b16;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .modal-actions { display: flex; gap: 8px; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f1c32;
+      color: #fff;
+      border: 1px solid var(--brand-mint);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 3000;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-sub);
+      background: rgba(13, 22, 38, 0.5);
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .site-nav { padding: 10px 12px; }
+      .nav-brand-title { font-size: 15px; }
+      .grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 9px 14px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgressBar"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#executors" onclick="switchTab('executors')">
+        <img class="nav-logo" src="assets/flowfruit_logo_dark.png" alt="FlowFruit Logo" />
+        <div class="nav-brand-title">Flow<span>Fruit</span></div>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-pill active" id="nav-executors" onclick="switchTab('executors')">⚡ Executors</button>
+        <button class="nav-pill" id="nav-scripts" onclick="switchTab('scripts')">📜 Scripts</button>
+        <button class="nav-pill vip-btn" id="nav-vip" onclick="openVipModal()">👑 VIP Keyless</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar" id="tickerBar">
+    <span class="ticker-dot"></span><span id="tickerText">Đang tải trạng thái hệ thống FlowFruit...</span>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">⚡ CẬP NHẬT LIÊN TỤC 24/7 · ANDROID · PC · IOS</div>
+      <h1>Kho <span class="grad">Script &amp; Executor</span> Chuẩn<br />Tốc Độ Cao — An Toàn</h1>
+      <p>Kiểm tra trạng thái Executor Working theo thời gian thực, tải bản mới nhất chỉ 1 chạm và copy kho Script Blox Fruits, Fisch, Dead Rails, Anime Vanguards đã kiểm duyệt.</p>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" class="search-input" placeholder="Tìm Executor (Delta, Codex, Solara...) hoặc Script (Blox Fruits, Fisch...)" autocomplete="off" />
+        <button id="clearSearch" class="search-clear" title="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="hero-meta">
+        <div class="stat-chip">🟢 Working: <strong id="statWorking">0/0</strong></div>
+        <div class="stat-chip">📜 Scripts: <strong id="statScripts">0</strong></div>
+        <button class="stat-chip region-toggle" id="regionBtn" onclick="toggleRegion()">🌐 Link: <strong>VN (Link4M)</strong></button>
+        <a class="stat-chip" id="tgUpdateChip" href="#" target="_blank" rel="noopener" style="text-decoration:none;">📢 Kênh Update</a>
+      </div>
+    </section>
+
+    <div class="main-tabs">
+      <button class="tab-btn active" id="tab-executors" onclick="switchTab('executors')">
+        ⚡ Executors <span class="tab-count" id="countExecutors">0</span>
+      </button>
+      <button class="tab-btn" id="tab-scripts" onclick="switchTab('scripts')">
+        📜 Script Vault <span class="tab-count" id="countScripts">0</span>
+      </button>
+      <button class="tab-btn" id="tab-vip" onclick="switchTab('vip')">
+        👑 VIP Keyless
+      </button>
+    </div>
+
+    <!-- TAB 1: EXECUTORS -->
+    <section id="panel-executors">
+      <div class="filter-bar">
+        <div class="filter-chips" id="platformFilters">
+          <button class="chip active" data-platform="all">Tất cả</button>
+          <button class="chip" data-platform="Android">🤖 Android</button>
+          <button class="chip" data-platform="PC">💻 PC Windows</button>
+          <button class="chip" data-platform="iOS">🍎 iOS (IPA)</button>
+        </div>
+        <label class="toggle-nokey">
+          <input type="checkbox" id="onlyWorkingToggle" />
+          Chỉ hiện 🟢 Working
+        </label>
+      </div>
+      <div class="grid" id="executorsGrid"></div>
+    </section>
+
+    <!-- TAB 2: SCRIPTS -->
+    <section id="panel-scripts" class="hidden">
+      <div class="filter-bar">
+        <div class="filter-chips" id="gameFilters"></div>
+        <label class="toggle-nokey">
+          <input type="checkbox" id="onlyNoKeyToggle" />
+          Chỉ hiện No Key
+        </label>
+      </div>
+      <div class="grid" id="scriptsGrid"></div>
+    </section>
+
+    <!-- TAB 3: VIP KEYLESS -->
+    <section id="panel-vip" class="hidden">
+      <div style="text-align:center; margin-bottom:20px;">
+        <h2 style="font-size:22px; font-weight:900; margin-bottom:6px;">FlowFruit <span style="background:var(--grad-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">VIP Keyless</span></h2>
+        <p style="color:var(--text-sub); font-size:13.5px;">Bỏ qua 100% link rút gọn, tải Executor tốc độ gốc và mở khóa toàn bộ Script không quảng cáo.</p>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" style="flex:none; padding:10px 20px;" onclick="openVipModal()">🔑 Đã có mã VIP? Kích hoạt ngay</button>
+        </div>
+      </div>
+      <div class="vip-grid" id="vipGrid"></div>
+    </section>
+
+    <!-- Subtle 1-Way Cross Promo to FlowEngine -->
+    <section class="cross-promo" id="crossPromo">
+      <div>
+        <h3 id="cpTitle">Treo Farm 24/7 Không Nóng Máy, Không Văng Game?</h3>
+        <p id="cpSub">Dùng bộ tối ưu Android FlowOptimize &amp; FlowZ từ hệ sinh thái FlowEngine (No Root · Shizuku ADB).</p>
+      </div>
+      <a class="btn btn-primary" id="cpLink" href="https://zslowcuong.github.io/bio/" target="_blank" rel="noopener" style="flex:none; min-width:170px;">🚀 Mở FlowEngine</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a id="ftUpdate" href="#" target="_blank" rel="noopener">Telegram Update</a>
+      <a id="ftChat" href="#" target="_blank" rel="noopener">Nhóm Chat Thảo Luận</a>
+      <a id="ftSupport" href="#" target="_blank" rel="noopener">Hỗ Trợ VIP</a>
+      <a href="https://zslowcuong.github.io/bio/" target="_blank" rel="noopener">Hệ Sinh Thái FlowEngine</a>
+    </div>
+    <div>© 2026 <strong>FlowFruit</strong> — Powered by Flow Ecosystem.</div>
+  </footer>
+
+  <!-- VIP Activation Modal -->
+  <div class="modal-backdrop" id="vipModal">
+    <div class="modal">
+      <h3>👑 Kích Hoạt FlowFruit VIP</h3>
+      <p id="vipModalDesc">Nhập mã VIP để mở khóa tải trực tiếp tốc độ gốc và bỏ qua toàn bộ link rút gọn trên thiết bị này.</p>
+      <input type="text" id="vipKeyInput" placeholder="VD: FLOWFRUIT-VIP-DEMO" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="activateVipKey()">Kích hoạt</button>
+        <button class="btn btn-ghost" onclick="closeVipModal()">Đóng</button>
+      </div>
+      <div id="vipLogoutWrap" class="hidden" style="margin-top:10px; text-align:center;">
+        <button class="btn btn-ghost" style="width:100%; font-size:12px;" onclick="deactivateVip()">Đăng xuất chế độ VIP</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">✓ Đã copy!</div>
+
+  <script>
+    const state = {
+      config: null,
+      executors: [],
+      scripts: [],
+      tab: 'executors',
+      platform: 'all',
+      onlyWorking: false,
+      game: 'all',
+      onlyNoKey: false,
+      query: '',
+      region: (navigator.language || '').toLowerCase().startsWith('vi') ? 'vn' : 'global',
+      vipKey: localStorage.getItem('flowfruit_vip_key') || ''
+    };
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('scrollProgressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function isVipActive() {
+      return Boolean(state.vipKey);
+    }
+
+    function updateVipUi() {
+      const btn = document.getElementById('nav-vip');
+      if (isVipActive()) {
+        btn.classList.add('unlocked');
+        btn.textContent = '✓ VIP ACTIVE';
+      } else {
+        btn.classList.remove('unlocked');
+        btn.textContent = '👑 VIP Keyless';
+      }
+      document.getElementById('vipLogoutWrap').classList.toggle('hidden', !isVipActive());
+    }
+
+    function updateRegionUi() {
+      const el = document.getElementById('regionBtn');
+      el.innerHTML = state.region === 'vn'
+        ? '🇻🇳 Link: <strong>VN (Link4M)</strong>'
+        : '🌐 Link: <strong>Global (LootLabs)</strong>';
+    }
+
+    function toggleRegion() {
+      state.region = state.region === 'vn' ? 'global' : 'vn';
+      updateRegionUi();
+      renderExecutors();
+      renderScripts();
+      showToast(state.region === 'vn' ? 'Đã chuyển cụm link Việt Nam (Link4M)' : 'Switched to Global link route');
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ['executors', 'scripts', 'vip'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        const nav = document.getElementById('nav-' + t);
+        if (nav && t !== 'vip') nav.classList.toggle('active', t === tab);
+      });
+      if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderExecutors() {
+      const grid = document.getElementById('executorsGrid');
+      const q = state.query.toLowerCase();
+      const list = state.executors.filter(e => {
+        if (state.platform !== 'all' && e.platform !== state.platform) return false;
+        if (state.onlyWorking && e.status !== 'working') return false;
+        if (q && !(e.name + ' ' + e.platform + ' ' + e.version + ' ' + e.highlights.join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state">Không tìm thấy Executor phù hợp. Thử xóa bộ lọc hoặc từ khóa tìm kiếm.</div>';
+        return;
+      }
+
+      const vip = isVipActive();
+      grid.innerHTML = list.map(e => {
+        const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
+        const stLabel = e.status === 'working' ? 'WORKING' : e.status === 'updating' ? 'UPDATING' : 'PATCHED';
+        const dlUrl = vip ? e.directVipUrl : (state.region === 'vn' ? e.downloadUrlVn : e.downloadUrlGlobal);
+        const dlLabel = vip ? '⚡ Tải Gốc VIP (1-Chạm)' : (state.region === 'vn' ? '⬇ Tải Miễn Phí (Link4M)' : '⬇ Free Download');
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <div class="card-title">${escapeHtml(e.name)}</div>
+                <div class="card-sub">${escapeHtml(e.platform)} · ${escapeHtml(e.version)} · ${escapeHtml(e.size)}</div>
+              </div>
+              <span class="status-badge ${stClass}"><span class="status-dot"></span>${stLabel}</span>
+            </div>
+            <div class="meta-row">
+              ${e.badge ? `<span class="tag mint">${escapeHtml(e.badge)}</span>` : ''}
+              <span class="tag purple">${escapeHtml(e.unc)}</span>
+              <span class="tag">${escapeHtml(e.keySystem)}</span>
+              <span class="tag">🕒 ${escapeHtml(e.updatedAt)}</span>
+            </div>
+            <ul class="feature-list">
+              ${e.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlLabel}</a>
+              ${!vip ? `<button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Tải không vượt link">👑 VIP</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderGameFilters() {
+      const games = [...new Set(state.scripts.map(s => s.game))];
+      const el = document.getElementById('gameFilters');
+      el.innerHTML = `<button class="chip ${state.game === 'all' ? 'active' : ''}" data-game="all">Tất cả Game</button>` +
+        games.map(g => `<button class="chip ${state.game === g ? 'active' : ''}" data-game="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+      el.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          state.game = btn.dataset.game;
+          renderGameFilters();
+          renderScripts();
+        };
+      });
+    }
+
+    function renderScripts() {
+      const grid = document.getElementById('scriptsGrid');
+      const q = state.query.toLowerCase();
+      const list = state.scripts.filter(s => {
+        if (state.game !== 'all' && s.game !== state.game) return false;
+        if (state.onlyNoKey && s.keyRequired) return false;
+        if (q && !(s.title + ' ' + s.game + ' ' + s.tags.join(' ') + ' ' + s.features.join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state">Không tìm thấy Script phù hợp. Thử chọn game khác hoặc tắt lọc No Key.</div>';
+        return;
+      }
+
+      const vip = isVipActive();
+      grid.innerHTML = list.map(s => {
+        const needsKey = s.keyRequired && !vip;
+        const keyUrl = state.region === 'vn' ? s.getKeyUrlVn : s.getKeyUrlGlobal;
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <div class="card-title">${escapeHtml(s.title)}</div>
+                <div class="card-sub">🎮 ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${Number(s.copies).toLocaleString('vi-VN')} lượt copy</div>
+              </div>
+              <span class="tag ${s.keyRequired ? 'amber' : 'mint'}">${s.keyRequired ? (vip ? 'VIP UNLOCKED' : 'KEY 24H') : 'NO KEY'}</span>
+            </div>
+            <div class="meta-row">
+              ${s.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <ul class="feature-list">
+              ${s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
+            <div class="code-box">${escapeHtml(s.code)}</div>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script</button>
+              ${needsKey && keyUrl ? `<a class="btn btn-vip" style="flex:0 0 auto;" href="${escapeHtml(keyUrl)}" target="_blank" rel="noopener">🔑 Get Key</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyScript(id) {
+      const s = state.scripts.find(x => x.id === id);
+      if (!s) return;
+      navigator.clipboard.writeText(s.code).then(() => {
+        showToast('✓ Đã copy ' + s.title);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = s.code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✓ Đã copy ' + s.title);
+      });
+    }
+
+    function renderVipPlans() {
+      const grid = document.getElementById('vipGrid');
+      const cfg = state.config.vip;
+      grid.innerHTML = cfg.plans.map(p => `
+        <div class="vip-card ${p.popular ? 'popular' : ''}">
+          ${p.badge ? `<span class="vip-ribbon">${escapeHtml(p.badge)}</span>` : ''}
+          <div>
+            <div style="font-size:17px;font-weight:800;margin-bottom:6px;">${escapeHtml(p.name)}</div>
+            <div class="vip-price">${escapeHtml(p.price)} <span>${escapeHtml(p.period)}</span></div>
+          </div>
+          <ul class="feature-list">
+            ${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="${escapeHtml(cfg.contactUrl)}" target="_blank" rel="noopener">💬 Mua ${escapeHtml(p.name)}</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openVipModal() {
+      document.getElementById('vipKeyInput').value = state.vipKey;
+      document.getElementById('vipModal').classList.add('open');
+    }
+    function closeVipModal() {
+      document.getElementById('vipModal').classList.remove('open');
+    }
+
+    function activateVipKey() {
+      const val = document.getElementById('vipKeyInput').value.trim().toUpperCase();
+      const validKeys = (state.config && state.config.vip && state.config.vip.demoKeys) || [];
+      if (!val) {
+        showToast('Vui lòng nhập mã VIP');
+        return;
+      }
+      if (validKeys.includes(val) || val.startsWith('FFVIP-')) {
+        state.vipKey = val;
+        localStorage.setItem('flowfruit_vip_key', val);
+        updateVipUi();
+        renderExecutors();
+        renderScripts();
+        closeVipModal();
+        showToast('👑 Đã kích hoạt FlowFruit VIP Keyless!');
+      } else {
+        showToast('❌ Mã VIP không hợp lệ (thử: FLOWFRUIT-VIP-DEMO)');
+      }
+    }
+
+    function deactivateVip() {
+      state.vipKey = '';
+      localStorage.removeItem('flowfruit_vip_key');
+      updateVipUi();
+      renderExecutors();
+      renderScripts();
+      closeVipModal();
+      showToast('Đã tắt chế độ VIP');
+    }
+
+    async function init() {
+      try {
+        const [cfg, ex, sc] = await Promise.all([
+          fetch('config.json?v=1').then(r => r.json()),
+          fetch('executors.json?v=1').then(r => r.json()),
+          fetch('scripts.json?v=1').then(r => r.json())
+        ]);
+        state.config = cfg;
+        state.executors = ex.executors || [];
+        state.scripts = sc.scripts || [];
+
+        document.getElementById('tickerText').textContent = cfg.announcement || cfg.tagline;
+        const workingCount = state.executors.filter(e => e.status === 'working').length;
+        document.getElementById('statWorking').textContent = `${workingCount}/${state.executors.length}`;
+        document.getElementById('statScripts').textContent = String(state.scripts.length);
+        document.getElementById('countExecutors').textContent = String(state.executors.length);
+        document.getElementById('countScripts').textContent = String(state.scripts.length);
+
+        document.getElementById('tgUpdateChip').href = cfg.telegram.updateChannel;
+        document.getElementById('ftUpdate').href = cfg.telegram.updateChannel;
+        document.getElementById('ftChat').href = cfg.telegram.chatGroup;
+        document.getElementById('ftSupport').href = cfg.telegram.supportBot;
+
+        if (cfg.crossPromo && cfg.crossPromo.enabled) {
+          document.getElementById('cpTitle').textContent = cfg.crossPromo.title;
+          document.getElementById('cpSub').textContent = cfg.crossPromo.subtitle;
+          document.getElementById('cpLink').href = cfg.crossPromo.url;
+          document.getElementById('cpLink').textContent = '🚀 ' + cfg.crossPromo.cta;
+        } else {
+          document.getElementById('crossPromo').classList.add('hidden');
+        }
+
+        updateRegionUi();
+        updateVipUi();
+        renderGameFilters();
+        renderExecutors();
+        renderScripts();
+        renderVipPlans();
+
+        const hash = (location.hash || '').replace('#', '');
+        if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
+      } catch (err) {
+        document.getElementById('tickerText').textContent = 'Lỗi tải dữ liệu JSON — vui lòng chạy qua web server hoặc GitHub Pages.';
+        console.error(err);
+      }
+    }
+
+    // Event bindings
+    document.getElementById('platformFilters').querySelectorAll('.chip').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('platformFilters').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.platform = btn.dataset.platform;
+        renderExecutors();
+      };
+    });
+
+    document.getElementById('onlyWorkingToggle').onchange = e => {
+      state.onlyWorking = e.target.checked;
+      renderExecutors();
+    };
+
+    document.getElementById('onlyNoKeyToggle').onchange = e => {
+      state.onlyNoKey = e.target.checked;
+      renderScripts();
+    };
+
+    const searchInput = document.getElementById('globalSearch');
+    const clearBtn = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value.trim();
+      clearBtn.classList.toggle('show', Boolean(state.query));
+      renderExecutors();
+      renderScripts();
+    });
+    clearBtn.onclick = () => {
+      searchInput.value = '';
+      state.query = '';
+      clearBtn.classList.remove('show');
+      renderExecutors();
+      renderScripts();
+    };
+
+    document.getElementById('vipModal').addEventListener('click', e => {
+      if (e.target.id === 'vipModal') closeVipModal();
+    });
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "updatedAt": "2026-12-17",
+  "executors": [
+    {
+      "id": "delta-android",
+      "name": "Delta X",
+      "platform": "Android",
+      "version": "v2.655 (Latest)",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "148 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "HOT · BEST MOBILE",
+      "unc": "99% UNC",
+      "highlights": [
+        "Ổn định nhất trên Android, cực ít văng khi treo Blox Fruits / Fisch",
+        "Tích hợp sẵn Script Hub & FPS Unlocker trong menu",
+        "Cập nhật bản vá chống crash nhanh nhất sau mỗi đợt update"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-DELTA-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-DELTA-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "codex-android",
+      "name": "Codex Executor",
+      "platform": "Android",
+      "version": "v2.655",
+      "status": "working",
+      "keySystem": "2-Step Key",
+      "size": "152 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "STABLE",
+      "unc": "98% UNC",
+      "highlights": [
+        "Giao diện hiện đại, hỗ trợ chạy hầu hết script nặng không lỗi",
+        "Tự động lưu script yêu thích & auto-execute khi vào server",
+        "Tương thích tốt Android 10 – 15 (64-bit)"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-CODEX-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-CODEX-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "cryptic-android",
+      "name": "Cryptic Mobile",
+      "platform": "Android",
+      "version": "v2.655",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "145 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "NHẸ MÁY",
+      "unc": "97% UNC",
+      "highlights": [
+        "Tối ưu RAM tốt cho máy yếu 4GB – 6GB treo nhiều giờ",
+        "Khởi chạy script nhanh, ít nóng máy",
+        "Hỗ trợ đầy đủ loadstring mới nhất"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-CRYPTIC-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-CRYPTIC-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "arceus-x-neo",
+      "name": "Arceus X NEO",
+      "platform": "Android",
+      "version": "v1.4.8",
+      "status": "working",
+      "keySystem": "2-Step Key",
+      "size": "156 MB",
+      "updatedAt": "16/12/2026",
+      "badge": "POPULAR",
+      "unc": "96% UNC",
+      "highlights": [
+        "Kho script tích hợp lớn, dễ dùng cho người mới",
+        "Hỗ trợ chế độ tối ưu đồ họa nhẹ khi farm boss",
+        "Cộng đồng hỗ trợ đông đảo"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-ARCEUS-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-ARCEUS-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "vegax-android",
+      "name": "Vega X",
+      "platform": "Android",
+      "version": "v2.654",
+      "status": "updating",
+      "keySystem": "Keyless (2 ngày)",
+      "size": "141 MB",
+      "updatedAt": "15/12/2026",
+      "badge": "ĐANG CẬP NHẬT",
+      "unc": "94% UNC",
+      "highlights": [
+        "Key hạn dài 2 ngày, thao tác nhanh gọn",
+        "Đang chờ bản vá tương thích bản Roblox mới nhất"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-VEGAX-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-VEGAX-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "solara-pc",
+      "name": "Solara",
+      "platform": "PC",
+      "version": "v3.12 (Windows)",
+      "status": "working",
+      "keySystem": "Keyless",
+      "size": "18 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "NO KEY · PC",
+      "unc": "85% UNC",
+      "highlights": [
+        "100% Keyless trên Windows 10/11, mở là chạy ngay",
+        "Nhẹ, nhanh, chạy mượt các script Auto Farm phổ biến",
+        "Phù hợp treo nhiều tab trên PC"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SOLARA-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SOLARA-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    },
+    {
+      "id": "delta-ios",
+      "name": "Delta iOS (IPA)",
+      "platform": "iOS",
+      "version": "v2.655 IPA",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "162 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "IOS DIRECT",
+      "unc": "99% UNC",
+      "highlights": [
+        "File IPA chuẩn cài qua ESign / Scarlet / Sideloadly",
+        "Hoạt động mượt trên iOS 15 – 18 không cần Jailbreak"
+      ],
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-DELTA-IOS-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-DELTA-IOS-GLOBAL",
+      "directVipUrl": "https://github.com/zslowcuong/flowfruit/releases"
+    }
+  ]
+}

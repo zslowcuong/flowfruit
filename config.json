@@ -1,0 +1,67 @@
+{
+  "brand": "FlowFruit",
+  "tagline": "Kho Script Roblox & Executor Android/PC Cập Nhật Nhanh Nhất",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-17",
+  "telegram": {
+    "updateChannel": "https://t.me/FlowFruitUpdate",
+    "chatGroup": "https://t.me/FlowFruitChat",
+    "supportBot": "https://t.me/FlowCSKH_bot"
+  },
+  "crossPromo": {
+    "enabled": true,
+    "title": "Treo Farm 24/7 Không Nóng Máy, Không Văng Game?",
+    "subtitle": "Dùng bộ tối ưu Android FlowOptimize & FlowZ từ hệ sinh thái FlowEngine (No Root · Shizuku ADB).",
+    "url": "https://zslowcuong.github.io/bio/",
+    "cta": "Mở FlowEngine"
+  },
+  "vip": {
+    "contactUrl": "https://t.me/FlowCSKH_bot",
+    "demoKeys": [
+      "FLOWFRUIT-VIP-DEMO",
+      "FF-KEYLESS-2026"
+    ],
+    "plans": [
+      {
+        "id": "week",
+        "name": "VIP Tuần",
+        "price": "15.000đ",
+        "period": "/ 7 ngày",
+        "badge": "",
+        "features": [
+          "Bỏ qua 100% vượt link rút gọn",
+          "Tải mọi Executor 1 chạm tốc độ gốc",
+          "Copy full Script không quảng cáo"
+        ]
+      },
+      {
+        "id": "month",
+        "name": "VIP Tháng",
+        "price": "39.000đ",
+        "period": "/ 30 ngày",
+        "badge": "PHỔ BIẾN NHẤT",
+        "popular": true,
+        "features": [
+          "Tất cả quyền lợi VIP Tuần",
+          "Ưu tiên nhận link Executor mới sớm nhất",
+          "Mở khóa toàn bộ Script Keyless độc quyền",
+          "Hỗ trợ cài đặt 1-1 qua Telegram"
+        ]
+      },
+      {
+        "id": "lifetime",
+        "name": "VIP Vĩnh Viễn",
+        "price": "99.000đ",
+        "period": "/ trọn đời",
+        "badge": "TIẾT KIỆM NHẤT",
+        "features": [
+          "Mở khóa vĩnh viễn không cần gia hạn",
+          "Tải Executor + Copy Script không giới hạn",
+          "Tắt 100% quảng cáo trọn đời",
+          "Tặng kèm ưu tiên hỗ trợ hệ sinh thái FlowEngine"
+        ]
+      }
+    ]
+  },
+  "announcement": "Cập nhật 17/12: Delta X v2.655 & Codex mới nhất đã hoạt động ổn định — Hỗ trợ đầy đủ Blox Fruits, Fisch, Dead Rails!"
+}

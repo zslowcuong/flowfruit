@@ -1,0 +1,138 @@
+{
+  "updatedAt": "2026-12-17",
+  "scripts": [
+    {
+      "id": "bf-redz-hub",
+      "title": "Redz Hub — Blox Fruits Full Auto Farm",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "HOT",
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "Auto Farm", "Verified"],
+      "updatedAt": "17/12/2026",
+      "copies": 18420,
+      "features": [
+        "Auto Farm Level, Mastery, Boss, Sea Event & Mirage Island",
+        "Auto Raid, Auto Awaken, Auto Race V4 siêu mượt",
+        "100% No Key, chạy cực nhẹ trên Delta & Codex"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
+      "getKeyUrlVn": "",
+      "getKeyUrlGlobal": ""
+    },
+    {
+      "id": "bf-w-azure",
+      "title": "W-Azure True V2 — Auto Bounty & Sea Event",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "POPULAR",
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "PvP / Bounty", "Verified"],
+      "updatedAt": "17/12/2026",
+      "copies": 14210,
+      "features": [
+        "Auto Hunt Bounty, Aimbot Skill, Fast Attack không kick",
+        "Hỗ trợ Sea Beast, Leviathan, Kitsune Shrine",
+        "Tối ưu FPS giảm lag cho máy Android tầm trung"
+      ],
+      "code": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
+      "getKeyUrlVn": "",
+      "getKeyUrlGlobal": ""
+    },
+    {
+      "id": "bf-hoho-hub",
+      "title": "HoHo Hub V4 — Full Tính Năng + Auto V4",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "KEY 24H",
+      "keyRequired": true,
+      "tags": ["Key 24h", "Mobile OK", "Auto Farm", "Full Feature"],
+      "updatedAt": "16/12/2026",
+      "copies": 9830,
+      "features": [
+        "Đầy đủ tính năng nhất cho Blox Fruits bản mới",
+        "Auto Kaitun từ Lv1 lên Max + Auto CDK / Soul Guitar",
+        "Hỗ trợ Webhook Discord theo dõi tiến độ treo máy"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI\"))()",
+      "getKeyUrlVn": "https://link4m.com/THAY-LINK-KEY-HOHO-VN",
+      "getKeyUrlGlobal": "https://loot-link.com/THAY-LINK-KEY-HOHO-GLOBAL"
+    },
+    {
+      "id": "fisch-speed-hub",
+      "title": "Speed Hub X — Fisch Auto Cast & Shake",
+      "game": "Fisch",
+      "gameSlug": "fisch",
+      "badge": "HOT",
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "Auto Farm", "Verified"],
+      "updatedAt": "17/12/2026",
+      "copies": 11540,
+      "features": [
+        "Auto Cast, Instant Shake, Auto Reel 100% Perfect Catch",
+        "Auto Sell, Teleport tất cả đảo & khu câu hiếm",
+        "Anti-AFK treo qua đêm không bị kick"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
+      "getKeyUrlVn": "",
+      "getKeyUrlGlobal": ""
+    },
+    {
+      "id": "dead-rails-auto-bond",
+      "title": "FlowFruit Vault — Dead Rails Auto Bond & Win",
+      "game": "Dead Rails",
+      "gameSlug": "dead-rails",
+      "badge": "NEW",
+      "keyRequired": true,
+      "tags": ["Key 24h", "Mobile OK", "Auto Bond", "ESP"],
+      "updatedAt": "17/12/2026",
+      "copies": 7690,
+      "features": [
+        "Auto Collect Bond siêu nhanh, tự động gom vật phẩm giá trị",
+        "ESP Quái / Nhà / Rương + Bring Items + Kill Aura",
+        "Chạy mượt trên Delta X, Codex, Solara PC"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-DEAD-RAILS/main/loader.lua\"))()",
+      "getKeyUrlVn": "https://link4m.com/THAY-LINK-KEY-DEADRAILS-VN",
+      "getKeyUrlGlobal": "https://loot-link.com/THAY-LINK-KEY-DEADRAILS-GLOBAL"
+    },
+    {
+      "id": "anime-vanguards-macro",
+      "title": "AV Hub — Anime Vanguards Auto Farm & Macro",
+      "game": "Anime Vanguards",
+      "gameSlug": "anime-vanguards",
+      "badge": "VERIFIED",
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "Macro", "Auto Replay"],
+      "updatedAt": "16/12/2026",
+      "copies": 6420,
+      "features": [
+        "Ghi & phát lại Macro đặt tướng, nâng cấp tự động",
+        "Auto Join Story / Legend / Infinite & Auto Replay",
+        "Tự động claim nhiệm vụ & mở banner"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-AV/main/loader.lua\"))()",
+      "getKeyUrlVn": "",
+      "getKeyUrlGlobal": ""
+    },
+    {
+      "id": "grow-a-garden-hub",
+      "title": "Garden X — Grow a Garden Auto Buy & Harvest",
+      "game": "Grow a Garden",
+      "gameSlug": "grow-a-garden",
+      "badge": "TRENDING",
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "Auto Farm"],
+      "updatedAt": "17/12/2026",
+      "copies": 8910,
+      "features": [
+        "Auto Buy Seed hiếm ngay khi restock + Auto Plant",
+        "Auto Harvest & Auto Sell thông minh giữ lại quả đột biến",
+        "Nhẹ máy, treo 24/7 không tụt FPS"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-GARDEN/main/loader.lua\"))()",
+      "getKeyUrlVn": "",
+      "getKeyUrlGlobal": ""
+    }
+  ]
+}

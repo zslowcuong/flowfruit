@@ -537,10 +537,10 @@
       font-weight: 800;
     }
 
-    /* Code Preview Box */
+    /* Code Preview Box (VIP) & Locked Script Box (Free) */
     .code-box {
       background: #040811;
-      border: 1px solid rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 12px;
       padding: 10px 12px;
       font-family: var(--font-mono);
@@ -551,6 +551,95 @@
       max-height: 76px;
       overflow-y: auto;
       line-height: 1.45;
+    }
+
+    .locked-script-box {
+      background: linear-gradient(135deg, rgba(6, 11, 22, 0.96), rgba(17, 24, 48, 0.92));
+      border: 1px dashed rgba(56, 189, 248, 0.32);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .locked-script-box strong { color: #e2e8f0; }
+
+    /* VietQR Payment Modal Styles */
+    .qr-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px;
+      width: 224px;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+    }
+    .qr-box img { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+    .pay-info {
+      background: #060b16;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pay-row span { color: var(--text-sub); }
+    .pay-row strong { color: #fff; font-family: var(--font-mono); }
+    .copy-mini {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-main);
+    }
+    .pay-status {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+    }
+    .pay-status.paid {
+      background: rgba(0, 255, 102, 0.12);
+      border-color: rgba(0, 255, 102, 0.45);
+      color: #4ade80;
+    }
+    .issued-key-box {
+      background: #04120c;
+      border: 1.5px solid #22c55e;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .issued-key-box code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: #4ade80;
+      letter-spacing: 0.6px;
+      margin: 6px 0 10px;
     }
 
     .card-actions {
@@ -890,14 +979,56 @@
   <div class="modal-backdrop" id="vipModal">
     <div class="modal">
       <h3>👑 Kích Hoạt FlowFruit VIP</h3>
-      <p id="vipModalDesc">Nhập mã VIP để mở khóa tải trực tiếp tốc độ gốc và bỏ qua toàn bộ link rút gọn trên thiết bị này.</p>
-      <input type="text" id="vipKeyInput" placeholder="VD: FLOWFRUIT-VIP-DEMO" />
+      <p id="vipModalDesc">Nhập mã VIP Key (`FFVIP-...`) đã mua để mở khóa tải trực tiếp cả Executor lẫn Script không cần vượt link.</p>
+      <input type="text" id="vipKeyInput" placeholder="VD: FFVIP-XXXX-XXXX-XXXX" />
       <div class="modal-actions">
-        <button class="btn btn-primary" onclick="activateVipKey()">Kích hoạt</button>
+        <button class="btn btn-primary" id="btnVerifyVip" onclick="activateVipKey()">Kích hoạt</button>
         <button class="btn btn-ghost" onclick="closeVipModal()">Đóng</button>
       </div>
+      <div id="vipInfoStatus" class="hidden" style="margin-top:10px; font-size:12px; color:#4ade80; text-align:center; font-weight:700;"></div>
       <div id="vipLogoutWrap" class="hidden" style="margin-top:10px; text-align:center;">
         <button class="btn btn-ghost" style="width:100%; font-size:12px;" onclick="deactivateVip()">Đăng xuất chế độ VIP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VietQR SePay Auto-Payment Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal" style="max-width:440px;">
+      <h3 id="payModalTitle">⚡ Thanh Toán VietQR Tự Động</h3>
+      <p id="payModalSub">Quét mã QR bằng app ngân hàng bất kỳ — hệ thống SePay tự động xác nhận và cấp VIP Key trong 5 giây.</p>
+
+      <div id="payLoading" style="text-align:center; padding:26px 0; color:#7dd3fc; font-weight:700;">⏳ Đang tạo mã VietQR...</div>
+
+      <div id="payBody" class="hidden">
+        <div class="qr-box">
+          <img id="payQrImg" src="" alt="VietQR TPBank" />
+        </div>
+        <div class="pay-info">
+          <div class="pay-row"><span>Ngân hàng:</span><strong id="payBankName">TPBANK</strong></div>
+          <div class="pay-row">
+            <span>Số tài khoản:</span>
+            <div><strong id="payAccNo">10006503497</strong> <button class="copy-mini" onclick="copyText(document.getElementById('payAccNo').textContent, 'số tài khoản')">Copy</button></div>
+          </div>
+          <div class="pay-row"><span>Chủ tài khoản:</span><strong id="payAccName">TRAN CHI CUONG</strong></div>
+          <div class="pay-row"><span>Số tiền:</span><strong id="payAmount" style="color:#fde047;">0đ</strong></div>
+          <div class="pay-row">
+            <span>Nội dung CK:</span>
+            <div><strong id="payMemo" style="color:#4ade80;">FFR000000</strong> <button class="copy-mini" onclick="copyText(document.getElementById('payMemo').textContent, 'nội dung chuyển khoản')">Copy</button></div>
+          </div>
+        </div>
+        <div class="pay-status" id="payStatus">🔄 Đang tự động chờ tiền về tài khoản (kiểm tra mỗi 4 giây)...</div>
+      </div>
+
+      <div id="paySuccessBox" class="issued-key-box hidden">
+        <div style="font-size:13px; color:#bbf7d0; font-weight:700;">🎉 Thanh toán thành công! VIP Keyless đã tự kích hoạt:</div>
+        <code id="issuedVipKey">FFVIP-XXXX-XXXX-XXXX</code>
+        <button class="btn btn-primary" style="width:100%;" onclick="copyText(document.getElementById('issuedVipKey').textContent, 'mã VIP Key')">📋 Copy &amp; Lưu Mã VIP Key</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnCheckNow" onclick="checkPaymentNow()">🔍 Kiểm tra thanh toán</button>
+        <button class="btn btn-ghost" onclick="closePayModal()">Đóng</button>
       </div>
     </div>
   </div>
@@ -916,7 +1047,10 @@
       onlyNoKey: false,
       query: '',
       region: (navigator.language || '').toLowerCase().startsWith('vi') ? 'vn' : 'global',
-      vipKey: localStorage.getItem('flowfruit_vip_key') || ''
+      vipKey: localStorage.getItem('flowfruit_vip_key') || '',
+      vipMeta: null,
+      activeOrder: null,
+      pollTimer: null
     };
 
     // Scroll progress bar
@@ -1060,16 +1194,16 @@
 
       const vip = isVipActive();
       grid.innerHTML = list.map(s => {
-        const needsKey = s.keyRequired && !vip;
-        const keyUrl = state.region === 'vn' ? s.getKeyUrlVn : s.getKeyUrlGlobal;
+        const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
+        const dlBtnLabel = state.region === 'vn' ? '⬇ Tải Script' : '⬇ Get Script';
         return `
           <article class="card">
             <div class="card-top">
               <div class="card-title-wrap">
                 <div class="card-title">${escapeHtml(s.title)}</div>
-                <div class="card-sub">🎮 ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${Number(s.copies).toLocaleString('vi-VN')} lượt copy</div>
+                <div class="card-sub">🎮 ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${Number(s.copies).toLocaleString('vi-VN')} lượt dùng</div>
               </div>
-              <span class="tag ${s.keyRequired ? 'amber' : 'mint'}">${s.keyRequired ? (vip ? 'VIP UNLOCKED' : 'KEY 24H') : 'NO KEY'}</span>
+              <span class="tag ${vip ? 'mint' : (s.keyRequired ? 'amber' : 'mint')}">${vip ? 'VIP UNLOCKED' : (s.keyRequired ? 'KEY 24H' : 'NO KEY')}</span>
             </div>
             <div class="meta-row">
               ${s.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
@@ -1077,30 +1211,46 @@
             <ul class="feature-list">
               ${s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
             </ul>
-            <div class="code-box">${escapeHtml(s.code)}</div>
+            ${vip
+              ? `<div class="code-box">${escapeHtml(s.code)}</div>`
+              : `<div class="locked-script-box">
+                   <div>🔒 <strong>Script đã được ẩn</strong> — Bấm tải hoặc mở khóa trực tiếp bằng VIP Keyless</div>
+                 </div>`
+            }
             <div class="card-actions">
-              <button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script</button>
-              ${needsKey && keyUrl ? `<a class="btn btn-vip" style="flex:0 0 auto;" href="${escapeHtml(keyUrl)}" target="_blank" rel="noopener">🔑 Get Key</a>` : ''}
+              ${vip
+                ? `<button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script (VIP 1-Chạm)</button>`
+                : `<a class="btn btn-primary" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlBtnLabel}</a>
+                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Mở khóa toàn bộ Script &amp; Executor không vượt link">👑 VIP</button>`
+              }
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function copyScript(id) {
-      const s = state.scripts.find(x => x.id === id);
-      if (!s) return;
-      navigator.clipboard.writeText(s.code).then(() => {
-        showToast('✓ Đã copy ' + s.title);
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✓ Đã copy ' + (label || ''));
       }).catch(() => {
         const ta = document.createElement('textarea');
-        ta.value = s.code;
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('✓ Đã copy ' + s.title);
+        showToast('✓ Đã copy ' + (label || ''));
       });
+    }
+
+    function copyScript(id) {
+      if (!isVipActive()) {
+        switchTab('vip');
+        return;
+      }
+      const s = state.scripts.find(x => x.id === id);
+      if (!s) return;
+      copyText(s.code, s.title);
     }
 
     function renderVipPlans() {
@@ -1117,42 +1267,171 @@
             ${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
           </ul>
           <div class="card-actions">
-            <a class="btn btn-primary" href="${escapeHtml(cfg.contactUrl)}" target="_blank" rel="noopener">💬 Mua ${escapeHtml(p.name)}</a>
+            <button class="btn btn-primary" onclick="startVietQrCheckout('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">⚡ Mua ${escapeHtml(p.name)} (VietQR)</button>
           </div>
         </div>
       `).join('');
     }
 
+    function getApiBase() {
+      return (state.config && state.config.apiBase) || 'https://bio-seven-nu.vercel.app/api/flowfruit';
+    }
+
+    async function startVietQrCheckout(planCode, planName) {
+      stopPolling();
+      state.activeOrder = null;
+      document.getElementById('payModalTitle').textContent = '⚡ Thanh Toán ' + planName;
+      document.getElementById('payLoading').classList.remove('hidden');
+      document.getElementById('payBody').classList.add('hidden');
+      document.getElementById('paySuccessBox').classList.add('hidden');
+      document.getElementById('btnCheckNow').classList.remove('hidden');
+      document.getElementById('payModal').classList.add('open');
+
+      try {
+        const res = await fetch(`${getApiBase()}?action=create_order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ planCode })
+        });
+        const data = await res.json();
+        if (!data.success || !data.order) {
+          throw new Error(data.error || 'Không tạo được đơn hàng VietQR');
+        }
+        const o = data.order;
+        state.activeOrder = o;
+        document.getElementById('payQrImg').src = o.qrUrl;
+        document.getElementById('payBankName').textContent = o.bank?.bankName || 'TPBANK';
+        document.getElementById('payAccNo').textContent = o.bank?.accountNo || '10006503497';
+        document.getElementById('payAccName').textContent = o.bank?.accountName || 'TRAN CHI CUONG';
+        document.getElementById('payAmount').textContent = Number(o.price).toLocaleString('vi-VN') + 'đ';
+        document.getElementById('payMemo').textContent = o.memo;
+        const stEl = document.getElementById('payStatus');
+        stEl.classList.remove('paid');
+        stEl.textContent = '🔄 Đang tự động chờ tiền về tài khoản (tự kiểm tra mỗi 4 giây)...';
+
+        document.getElementById('payLoading').classList.add('hidden');
+        document.getElementById('payBody').classList.remove('hidden');
+
+        state.pollTimer = setInterval(() => checkPaymentNow(true), 4000);
+      } catch (err) {
+        document.getElementById('payLoading').textContent = '❌ ' + (err.message || 'Lỗi kết nối cổng thanh toán');
+      }
+    }
+
+    async function checkPaymentNow(isAuto = false) {
+      if (!state.activeOrder) return;
+      const stEl = document.getElementById('payStatus');
+      if (!isAuto) stEl.textContent = '⏳ Đang kiểm tra biến động số dư TPBank...';
+      try {
+        const res = await fetch(`${getApiBase()}?action=check_order&orderCode=${encodeURIComponent(state.activeOrder.orderCode)}`);
+        const data = await res.json();
+        if (data.success && data.paid && data.key) {
+          stopPolling();
+          stEl.classList.add('paid');
+          stEl.textContent = '✅ Đã nhận thanh toán & cấp VIP Key thành công!';
+          document.getElementById('issuedVipKey').textContent = data.key;
+          document.getElementById('paySuccessBox').classList.remove('hidden');
+          document.getElementById('btnCheckNow').classList.add('hidden');
+
+          // Auto-activate VIP Keyless immediately
+          state.vipKey = data.key;
+          state.vipMeta = {
+            planName: state.activeOrder.planName,
+            expiresAtUtc: data.expiresAtUtc,
+            isLifetime: state.activeOrder.planCode === 'LIFETIME'
+          };
+          localStorage.setItem('flowfruit_vip_key', data.key);
+          updateVipUi();
+          renderExecutors();
+          renderScripts();
+          showToast('👑 FlowFruit VIP Keyless đã được kích hoạt tự động!');
+        } else if (!isAuto) {
+          stEl.textContent = data.message || '⏳ Chưa thấy giao dịch về TPBank, vui lòng đợi vài giây rồi thử lại.';
+        }
+      } catch {
+        if (!isAuto) stEl.textContent = '⚠️ Lỗi mạng tạm thời, đang thử lại...';
+      }
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+    }
+
+    function closePayModal() {
+      stopPolling();
+      document.getElementById('payModal').classList.remove('open');
+    }
+
     function openVipModal() {
       document.getElementById('vipKeyInput').value = state.vipKey;
+      const info = document.getElementById('vipInfoStatus');
+      if (isVipActive() && state.vipMeta) {
+        const expText = state.vipMeta.isLifetime
+          ? 'Vĩnh viễn'
+          : (state.vipMeta.expiresAtUtc ? ('Hết hạn: ' + new Date(state.vipMeta.expiresAtUtc).toLocaleDateString('vi-VN')) : '');
+        info.textContent = `✓ Đang kích hoạt: ${state.vipMeta.planName || 'VIP Keyless'} ${expText ? '· ' + expText : ''}`;
+        info.classList.remove('hidden');
+      } else {
+        info.classList.add('hidden');
+      }
       document.getElementById('vipModal').classList.add('open');
     }
     function closeVipModal() {
       document.getElementById('vipModal').classList.remove('open');
     }
 
-    function activateVipKey() {
+    async function verifyKeyWithServer(rawKey, silent = false) {
+      const btn = document.getElementById('btnVerifyVip');
+      if (!silent && btn) btn.textContent = '⏳ Đang kiểm tra...';
+      try {
+        const res = await fetch(`${getApiBase()}?action=verify_key&key=${encodeURIComponent(rawKey)}`);
+        const data = await res.json();
+        if (data.success && data.valid) {
+          state.vipKey = data.key || rawKey;
+          state.vipMeta = data;
+          localStorage.setItem('flowfruit_vip_key', state.vipKey);
+          updateVipUi();
+          renderExecutors();
+          renderScripts();
+          if (!silent) {
+            closeVipModal();
+            showToast('👑 Kích hoạt FlowFruit VIP thành công!');
+          }
+          return true;
+        } else {
+          if (silent) {
+            state.vipKey = '';
+            state.vipMeta = null;
+            localStorage.removeItem('flowfruit_vip_key');
+            updateVipUi();
+          } else {
+            showToast('❌ ' + (data.error || 'Mã VIP Key không hợp lệ hoặc đã hết hạn'));
+          }
+          return false;
+        }
+      } catch {
+        if (!silent) showToast('⚠️ Không kết nối được máy chủ xác thực VIP');
+        return false;
+      } finally {
+        if (!silent && btn) btn.textContent = 'Kích hoạt';
+      }
+    }
+
+    async function activateVipKey() {
       const val = document.getElementById('vipKeyInput').value.trim().toUpperCase();
-      const validKeys = (state.config && state.config.vip && state.config.vip.demoKeys) || [];
       if (!val) {
-        showToast('Vui lòng nhập mã VIP');
+        showToast('Vui lòng nhập mã VIP Key');
         return;
       }
-      if (validKeys.includes(val) || val.startsWith('FFVIP-')) {
-        state.vipKey = val;
-        localStorage.setItem('flowfruit_vip_key', val);
-        updateVipUi();
-        renderExecutors();
-        renderScripts();
-        closeVipModal();
-        showToast('👑 Đã kích hoạt FlowFruit VIP Keyless!');
-      } else {
-        showToast('❌ Mã VIP không hợp lệ (thử: FLOWFRUIT-VIP-DEMO)');
-      }
+      await verifyKeyWithServer(val, false);
     }
 
     function deactivateVip() {
       state.vipKey = '';
+      state.vipMeta = null;
       localStorage.removeItem('flowfruit_vip_key');
       updateVipUi();
       renderExecutors();
@@ -1164,9 +1443,9 @@
     async function init() {
       try {
         const [cfg, ex, sc] = await Promise.all([
-          fetch('config.json?v=1').then(r => r.json()),
-          fetch('executors.json?v=1').then(r => r.json()),
-          fetch('scripts.json?v=1').then(r => r.json())
+          fetch('config.json?v=2').then(r => r.json()),
+          fetch('executors.json?v=2').then(r => r.json()),
+          fetch('scripts.json?v=2').then(r => r.json())
         ]);
         state.config = cfg;
         state.executors = ex.executors || [];
@@ -1199,6 +1478,10 @@
         renderExecutors();
         renderScripts();
         renderVipPlans();
+
+        if (state.vipKey) {
+          verifyKeyWithServer(state.vipKey, true);
+        }
 
         const hash = (location.hash || '').replace('#', '');
         if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
@@ -1246,6 +1529,9 @@
 
     document.getElementById('vipModal').addEventListener('click', e => {
       if (e.target.id === 'vipModal') closeVipModal();
+    });
+    document.getElementById('payModal').addEventListener('click', e => {
+      if (e.target.id === 'payModal') closePayModal();
     });
 
     init();

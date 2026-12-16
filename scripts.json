@@ -2,6 +2,25 @@
   "updatedAt": "2026-12-17",
   "scripts": [
     {
+      "id": "bf-realkid-hub",
+      "title": "RealKid Hub — Auto Farm, Hop Fruit, Pirate Raid & Fix Lag",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "NEW 17/12",
+      "keyRequired": false,
+      "tags": ["No Key", "Full Tiếng Việt", "Auto Hop", "Mobile OK"],
+      "updatedAt": "17/12/2026",
+      "copies": 21540,
+      "features": [
+        "Auto Farm Level, Mastery Sword/CDK, Auto Stats & Observation",
+        "Menu Auto Hop riêng: Pirate Raid, Fruits, Rip Indra, Dough King, Cake Prince",
+        "Auto Buy Random, Store Fruits, Auto Tween Fruits + Fast Mode Fix Lag"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-REALKID-HUB/main/loader.lua\"))()",
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-GLOBAL"
+    },
+    {
       "id": "bf-redz-hub",
       "title": "Redz Hub — Blox Fruits Full Auto Farm",
       "game": "Blox Fruits",
@@ -17,8 +36,8 @@
         "100% No Key, chạy cực nhẹ trên Delta & Codex"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
-      "getKeyUrlVn": "",
-      "getKeyUrlGlobal": ""
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REDZ-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REDZ-GLOBAL"
     },
     {
       "id": "bf-w-azure",
@@ -36,15 +55,15 @@
         "Tối ưu FPS giảm lag cho máy Android tầm trung"
       ],
       "code": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
-      "getKeyUrlVn": "",
-      "getKeyUrlGlobal": ""
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-WAZURE-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-WAZURE-GLOBAL"
     },
     {
       "id": "bf-hoho-hub",
       "title": "HoHo Hub V4 — Full Tính Năng + Auto V4",
       "game": "Blox Fruits",
       "gameSlug": "blox-fruits",
-      "badge": "KEY 24H",
+      "badge": "FULL FEATURE",
       "keyRequired": true,
       "tags": ["Key 24h", "Mobile OK", "Auto Farm", "Full Feature"],
       "updatedAt": "16/12/2026",
@@ -55,8 +74,8 @@
         "Hỗ trợ Webhook Discord theo dõi tiến độ treo máy"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI\"))()",
-      "getKeyUrlVn": "https://link4m.com/THAY-LINK-KEY-HOHO-VN",
-      "getKeyUrlGlobal": "https://loot-link.com/THAY-LINK-KEY-HOHO-GLOBAL"
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-HOHO-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-HOHO-GLOBAL"
     },
     {
       "id": "fisch-speed-hub",
@@ -74,8 +93,8 @@
         "Anti-AFK treo qua đêm không bị kick"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
-      "getKeyUrlVn": "",
-      "getKeyUrlGlobal": ""
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-FISCH-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-FISCH-GLOBAL"
     },
     {
       "id": "dead-rails-auto-bond",
@@ -83,8 +102,8 @@
       "game": "Dead Rails",
       "gameSlug": "dead-rails",
       "badge": "NEW",
-      "keyRequired": true,
-      "tags": ["Key 24h", "Mobile OK", "Auto Bond", "ESP"],
+      "keyRequired": false,
+      "tags": ["No Key", "Mobile OK", "Auto Bond", "ESP"],
       "updatedAt": "17/12/2026",
       "copies": 7690,
       "features": [
@@ -93,8 +112,8 @@
         "Chạy mượt trên Delta X, Codex, Solara PC"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-DEAD-RAILS/main/loader.lua\"))()",
-      "getKeyUrlVn": "https://link4m.com/THAY-LINK-KEY-DEADRAILS-VN",
-      "getKeyUrlGlobal": "https://loot-link.com/THAY-LINK-KEY-DEADRAILS-GLOBAL"
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-DEADRAILS-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-DEADRAILS-GLOBAL"
     },
     {
       "id": "anime-vanguards-macro",
@@ -112,8 +131,8 @@
         "Tự động claim nhiệm vụ & mở banner"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-AV/main/loader.lua\"))()",
-      "getKeyUrlVn": "",
-      "getKeyUrlGlobal": ""
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-AV-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-AV-GLOBAL"
     },
     {
       "id": "grow-a-garden-hub",
@@ -131,8 +150,8 @@
         "Nhẹ máy, treo 24/7 không tụt FPS"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-GARDEN/main/loader.lua\"))()",
-      "getKeyUrlVn": "",
-      "getKeyUrlGlobal": ""
+      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-GARDEN-VN",
+      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-GARDEN-GLOBAL"
     }
   ]
 }

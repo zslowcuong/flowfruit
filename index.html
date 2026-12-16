@@ -1859,9 +1859,9 @@
     async function init() {
       try {
         const [cfg, ex, sc] = await Promise.all([
-          fetch('config.json?v=3').then(r => r.json()),
-          fetch('executors.json?v=3').then(r => r.json()),
-          fetch('scripts.json?v=3').then(r => r.json())
+          fetch('config.json?v=4').then(r => r.json()),
+          fetch('executors.json?v=4').then(r => r.json()),
+          fetch('scripts.json?v=4').then(r => r.json())
         ]);
         state.config = cfg;
         const liveCatalog = await fetch(`${cfg.apiBase || 'https://bio-seven-nu.vercel.app/api/flowfruit'}?action=catalog`).then(r => r.json()).catch(() => ({}));

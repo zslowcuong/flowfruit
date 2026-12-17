@@ -1463,7 +1463,7 @@
       activeScript: null,
       activeExecutor: null,
       gateMode: 'script',
-      socialDone: JSON.parse(localStorage.getItem('flowfruit_social_done') || '{}'),
+      socialDone: {},
       socialTimers: {}
     };
 
@@ -1729,9 +1729,18 @@
       copyText(s.code, s.title);
     }
 
+    function resetSocialGate() {
+      Object.keys(state.socialTimers).forEach(k => {
+        clearInterval(state.socialTimers[k]);
+        delete state.socialTimers[k];
+      });
+      state.socialDone = {};
+    }
+
     function openScriptGate(scriptId) {
       const s = state.scripts.find(x => x.id === scriptId);
       if (!s) return;
+      resetSocialGate();
       state.gateMode = 'script';
       state.activeScript = s;
       state.activeExecutor = null;
@@ -1776,6 +1785,7 @@
         window.open(e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal, '_blank', 'noopener');
         return;
       }
+      resetSocialGate();
       state.gateMode = 'executor';
       state.activeExecutor = e;
       state.activeScript = null;
@@ -1808,6 +1818,7 @@
     }
 
     function closeScriptGate() {
+      resetSocialGate();
       document.getElementById('scriptGateModal').classList.remove('open');
       const nextUrl = new URL(location.href);
       if (nextUrl.searchParams.has('script') || nextUrl.searchParams.has('executor')) {
@@ -1883,7 +1894,6 @@
           clearInterval(state.socialTimers[stepKey]);
           delete state.socialTimers[stepKey];
           state.socialDone[stepKey] = true;
-          localStorage.setItem('flowfruit_social_done', JSON.stringify(state.socialDone));
           refreshGateStepsUi();
           showToast('✓ Đã xác nhận xong bước ' + stepKey.toUpperCase());
         } else {

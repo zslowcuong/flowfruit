@@ -394,8 +394,11 @@
         </div>
 
         <div class="field full">
-          <label>Link tải Free (Việt Nam — dán link rút gọn Link4M của bạn)</label>
-          <input id="ex_dlVn" class="input" placeholder="https://link4m.com/..." />
+          <label>Link tải Free (Việt Nam — tự rút gọn từ Link Gốc VIP bên dưới)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="ex_dlVn" class="input" placeholder="https://link4m.net/..." />
+            <button type="button" class="btn btn-ghost" onclick="autoShortenLink('ex_dlVip', 'ex_dlVn')">⚡ Tự Rút Gọn</button>
+          </div>
         </div>
         <div class="field full">
           <label>Link tải Free (Quốc tế — LootLabs / Work.ink)</label>
@@ -487,8 +490,11 @@
         </div>
 
         <div class="field full">
-          <label>Link tải Free (Việt Nam — dán link Link4M của bạn)</label>
-          <input id="sc_dlVn" class="input" placeholder="https://link4m.com/..." />
+          <label>Link tải Free (Việt Nam — tự rút gọn link trang nhận Script)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="sc_dlVn" class="input" placeholder="https://link4m.net/..." />
+            <button type="button" class="btn btn-ghost" onclick="autoShortenScriptLink()">⚡ Tự Rút Gọn</button>
+          </div>
         </div>
         <div class="field full">
           <label>Link tải Free (Quốc tế — LootLabs / Work.ink)</label>
@@ -915,6 +921,45 @@
         showToast('❌ Upload Gofile lỗi: ' + (e.message || 'thử up MediaFire rồi dán link'));
       } finally {
         fileInput.value = '';
+      }
+    }
+
+    async function autoShortenLink(sourceInputId, targetInputId) {
+      const dest = document.getElementById(sourceInputId).value.trim();
+      if (!/^https?:\/\//i.test(dest)) {
+        showToast('Vui lòng nhập Link Gốc VIP (https://...) trước');
+        return;
+      }
+      await callShortenApi(dest, targetInputId);
+    }
+
+    async function autoShortenScriptLink() {
+      const title = document.getElementById('sc_title').value.trim();
+      const game = document.getElementById('sc_game').value.trim() || 'Blox Fruits';
+      let slugId = document.getElementById('sc_id').value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
+      if (!slugId && title) {
+        slugId = (game.slice(0,2) + '-' + title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0, 32);
+        document.getElementById('sc_id').value = slugId;
+      }
+      if (!slugId) { showToast('Nhập Tiêu đề hoặc ID Script trước'); return; }
+      const dest = `${SITE_BASE}script.html?id=${encodeURIComponent(slugId)}&unlock=1`;
+      await callShortenApi(dest, 'sc_dlVn');
+    }
+
+    async function callShortenApi(destUrl, targetInputId) {
+      showToast('⏳ Đang tự động rút gọn link...');
+      try {
+        const res = await fetch(`${API_BASE}?action=admin_shorten_link`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminState.pin },
+          body: JSON.stringify({ url: destUrl })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Rút gọn thất bại');
+        document.getElementById(targetInputId).value = data.shortenedUrl;
+        showToast('✓ Đã tạo link rút gọn thành công!');
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Lỗi rút gọn link'));
       }
     }
 

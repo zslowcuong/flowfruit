@@ -9,7 +9,12 @@
       "badge": "NEW 17/12",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["No Key", "Full Tiếng Việt", "Auto Hop", "Mobile OK"],
+      "tags": [
+        "No Key",
+        "Full Tiếng Việt",
+        "Auto Hop",
+        "Mobile OK"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 21540,
       "features": [
@@ -18,8 +23,8 @@
         "Auto Buy Random, Store Fruits, Auto Tween Fruits + Fast Mode Fix Lag"
       ],
       "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-GLOBAL"
+      "downloadUrlVn": "https://link4m.org/VWJqda",
+      "downloadUrlGlobal": "https://link4m.org/VWJqda"
     },
     {
       "id": "sae-realkid-main",
@@ -29,7 +34,12 @@
       "badge": "NEW 17/12",
       "keyRequired": false,
       "imageUrl": "assets/cover_steal_an_egg.jpg",
-      "tags": ["No Key", "Steal An Egg", "Mobile OK", "RealKid Main"],
+      "tags": [
+        "No Key",
+        "Steal An Egg",
+        "Mobile OK",
+        "RealKid Main"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 8450,
       "features": [
@@ -38,8 +48,8 @@
         "Hỗ trợ mượt trên Delta X, Codex, Cryptic & Solara PC"
       ],
       "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-SAE-REALKID-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-SAE-REALKID-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/O5rFo",
+      "downloadUrlGlobal": "https://link4m.net/O5rFo"
     },
     {
       "id": "bf-realkid-kaitun",
@@ -49,7 +59,12 @@
       "badge": "KAITUN",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["Kaitun", "Auto CDK", "Boost FPS", "Mobile OK"],
+      "tags": [
+        "Kaitun",
+        "Auto CDK",
+        "Boost FPS",
+        "Mobile OK"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 16290,
       "features": [
@@ -58,8 +73,8 @@
         "Tích hợp sẵn FPS Limit 60, Boost FPS, Auto Hop Fruits 1M & Webhook Discord"
       ],
       "code": "getgenv().Configs = {\n    [\"Key\"] = \"\", -- Để trống để dùng key đã lưu hoặc nhập qua UI\n    [\"Quest\"] = {\n        [\"Evo Race V1\"] = true,\n        [\"Evo Race V2\"] = true,\n        [\"RGB Haki\"] = true,\n        [\"Pull Lerver\"] = true\n    },\n    GetMelee = true, -- false để bỏ qua mua võ và cày mastery võ\n    Sword = {\n        \"Dual-Headed Blade\", \"Smoke Admiral\", \"Wardens Sword\", \"Cutlass\", \"Katana\",\n        \"Dual Katana\", \"Triple Katana\", \"Iron Mace\", \"Saber\", \"Pole (1st Form)\",\n        \"Gravity Blade\", \"Longsword\", \"Rengoku\", \"Midnight Blade\", \"Soul Cane\",\n        \"Bisento\", \"Yama\", \"Tushita\", \"Cursed Dual Katana\"\n    },\n    Gun = {\n        \"Skull Guitar\", \"Kabucha\", \"Venom Bow\", \"Musket\", \"Flintlock\",\n        \"Refined Slingshot\", \"Magma Blaster\", \"Dual Flintlock\", \"Cannon\",\n        \"Bizarre Revolver\", \"Bazooka\"\n    },\n    [\"Auto Active Race V4\"] = true,\n    [\"FPS Limit\"] = 60,\n    [\"Auto Load\"] = true,\n    [\"Boost FPS\"] = true,\n    [\"Hop Fruits\"] = true, -- Bật để hop tìm trái 1M lên sea 3\n    [\"Hop Near\"] = {Enabled = false, Distance = 500},\n    [\"Webhook\"] = {\n        [\"URL\"] = \"\", -- Discord webhook URL, để trống để tắt\n        [\"Interval\"] = 300 -- Gửi báo cáo mỗi 300 giây\n    }\n}\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-KAITUN-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-KAITUN-GLOBAL"
+      "downloadUrlVn": "https://link4m.org/symUg",
+      "downloadUrlGlobal": "https://link4m.org/symUg"
     },
     {
       "id": "bf-realkid-leviathan",
@@ -69,7 +84,11 @@
       "badge": "LEVIATHAN",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["Leviathan", "Sea Event", "Mobile OK"],
+      "tags": [
+        "Leviathan",
+        "Sea Event",
+        "Mobile OK"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 11320,
       "features": [
@@ -78,8 +97,8 @@
         "Tùy chỉnh vũ khí và kỹ năng chiến đấu cực gọn"
       ],
       "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitunlevi.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-LEVI-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-LEVI-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/Evjnu5",
+      "downloadUrlGlobal": "https://link4m.net/Evjnu5"
     },
     {
       "id": "bf-realkid-kaitun-v4",
@@ -89,7 +108,12 @@
       "badge": "RACE V4",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["Kaitun V4", "Auto Trial", "Full Tiếng Việt", "Mobile OK"],
+      "tags": [
+        "Kaitun V4",
+        "Auto Trial",
+        "Full Tiếng Việt",
+        "Mobile OK"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 12840,
       "features": [
@@ -98,8 +122,8 @@
         "Hỗ trợ ngôn ngữ Tiếng Việt (vi), giới hạn FPS 60 & Hop Near tránh người"
       ],
       "code": "getgenv().config = {\n    Key = \"\", -- Paste your key here\n    Language = \"vi\", -- \"vi\" / \"en\"\n    Enabled = true,\n    FPS = 60,\n    TweenSpeed = 200, -- Maximum 200\n    Team = \"Marines\",\n    AutoTrial = true,\n    AutoUpgradeRace = true,\n    Main = {\n        Account = { \"\" }, -- Usernames ex: {\"ccc\",\"lol\"}\n        Tier = 5,\n        Gear = \"A-B-A\" -- A = Red, B = Blue\n    },\n    Help = { Account = { \"\", \"\" }, Reset = false },\n    Fruit = { Random = false, Store = false },\n    Webhook = { Enabled = false, Url = \"\", PingMode = \"Không ping\", UserId = \"\" },\n    trainingAreas = \"Bone\", -- \"Bone\" or \"Cake\"\n    HopNear = true,\n    HopFullMoon = true\n}\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidKaiTunV4.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-V4-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-V4-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/egVW4Af",
+      "downloadUrlGlobal": "https://link4m.net/egVW4Af"
     },
     {
       "id": "bf-realkid-hop",
@@ -109,7 +133,12 @@
       "badge": "AUTO HOP",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["Auto Hop", "Săn Boss", "Pirate Raid", "Mobile OK"],
+      "tags": [
+        "Auto Hop",
+        "Săn Boss",
+        "Pirate Raid",
+        "Mobile OK"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 14980,
       "features": [
@@ -118,8 +147,8 @@
         "Nhẹ máy, kết hợp cực tốt với Fast Mode"
       ],
       "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidHop.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REALKID-HOP-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REALKID-HOP-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/3vEJTNl2",
+      "downloadUrlGlobal": "https://link4m.net/3vEJTNl2"
     },
     {
       "id": "bf-redz-hub",
@@ -129,7 +158,12 @@
       "badge": "HOT",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["No Key", "Mobile OK", "Auto Farm", "Verified"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm",
+        "Verified"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 18420,
       "features": [
@@ -138,8 +172,8 @@
         "100% No Key, chạy cực nhẹ trên Delta & Codex"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-REDZ-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-REDZ-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/CCOp7N6t",
+      "downloadUrlGlobal": "https://link4m.net/CCOp7N6t"
     },
     {
       "id": "bf-w-azure",
@@ -149,7 +183,12 @@
       "badge": "POPULAR",
       "keyRequired": false,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["No Key", "Mobile OK", "PvP / Bounty", "Verified"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "PvP / Bounty",
+        "Verified"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 14210,
       "features": [
@@ -158,8 +197,8 @@
         "Tối ưu FPS giảm lag cho máy Android tầm trung"
       ],
       "code": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-WAZURE-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-WAZURE-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/xPttUFj",
+      "downloadUrlGlobal": "https://link4m.net/xPttUFj"
     },
     {
       "id": "bf-hoho-hub",
@@ -169,7 +208,12 @@
       "badge": "FULL FEATURE",
       "keyRequired": true,
       "imageUrl": "assets/cover_blox_fruits.jpg",
-      "tags": ["Key 24h", "Mobile OK", "Auto Farm", "Full Feature"],
+      "tags": [
+        "Key 24h",
+        "Mobile OK",
+        "Auto Farm",
+        "Full Feature"
+      ],
       "updatedAt": "16/12/2026",
       "copies": 9830,
       "features": [
@@ -178,8 +222,8 @@
         "Hỗ trợ Webhook Discord theo dõi tiến độ treo máy"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-HOHO-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-HOHO-GLOBAL"
+      "downloadUrlVn": "https://link4m.org/jFLeqZ9F",
+      "downloadUrlGlobal": "https://link4m.org/jFLeqZ9F"
     },
     {
       "id": "fisch-speed-hub",
@@ -188,7 +232,12 @@
       "gameSlug": "fisch",
       "badge": "HOT",
       "keyRequired": false,
-      "tags": ["No Key", "Mobile OK", "Auto Farm", "Verified"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm",
+        "Verified"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 11540,
       "features": [
@@ -197,8 +246,8 @@
         "Anti-AFK treo qua đêm không bị kick"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-FISCH-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-FISCH-GLOBAL"
+      "downloadUrlVn": "https://link4m.org/w4QAbr",
+      "downloadUrlGlobal": "https://link4m.org/w4QAbr"
     },
     {
       "id": "dead-rails-auto-bond",
@@ -207,7 +256,12 @@
       "gameSlug": "dead-rails",
       "badge": "NEW",
       "keyRequired": false,
-      "tags": ["No Key", "Mobile OK", "Auto Bond", "ESP"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Bond",
+        "ESP"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 7690,
       "features": [
@@ -216,8 +270,8 @@
         "Chạy mượt trên Delta X, Codex, Solara PC"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-DEAD-RAILS/main/loader.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-DEADRAILS-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-DEADRAILS-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/6R99F",
+      "downloadUrlGlobal": "https://link4m.net/6R99F"
     },
     {
       "id": "anime-vanguards-macro",
@@ -226,7 +280,12 @@
       "gameSlug": "anime-vanguards",
       "badge": "VERIFIED",
       "keyRequired": false,
-      "tags": ["No Key", "Mobile OK", "Macro", "Auto Replay"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Macro",
+        "Auto Replay"
+      ],
       "updatedAt": "16/12/2026",
       "copies": 6420,
       "features": [
@@ -235,8 +294,8 @@
         "Tự động claim nhiệm vụ & mở banner"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-AV/main/loader.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-AV-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-AV-GLOBAL"
+      "downloadUrlVn": "https://link4m.org/liBtUW3",
+      "downloadUrlGlobal": "https://link4m.org/liBtUW3"
     },
     {
       "id": "grow-a-garden-hub",
@@ -245,7 +304,11 @@
       "gameSlug": "grow-a-garden",
       "badge": "TRENDING",
       "keyRequired": false,
-      "tags": ["No Key", "Mobile OK", "Auto Farm"],
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm"
+      ],
       "updatedAt": "17/12/2026",
       "copies": 8910,
       "features": [
@@ -254,8 +317,8 @@
         "Nhẹ máy, treo 24/7 không tụt FPS"
       ],
       "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-GARDEN/main/loader.lua\"))()",
-      "downloadUrlVn": "https://link4m.com/THAY-LINK-SCRIPT-GARDEN-VN",
-      "downloadUrlGlobal": "https://loot-link.com/THAY-LINK-SCRIPT-GARDEN-GLOBAL"
+      "downloadUrlVn": "https://link4m.net/zk7Lx",
+      "downloadUrlGlobal": "https://link4m.net/zk7Lx"
     }
   ]
 }

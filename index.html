@@ -1461,6 +1461,8 @@
       activeOrder: null,
       pollTimer: null,
       activeScript: null,
+      activeExecutor: null,
+      gateMode: 'script',
       socialDone: JSON.parse(localStorage.getItem('flowfruit_social_done') || '{}'),
       socialTimers: {}
     };
@@ -1613,8 +1615,11 @@
                             </div>
                           </div>
                           <div class="exec-row-actions">
-                            <a class="btn btn-primary" style="flex:none; min-width:132px;" href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener">${dlLabel}</a>
-                            ${!vip ? `<button class="btn btn-vip" style="flex:none;" onclick="switchTab('vip')" title="Tải gốc 1 chạm không vượt link">👑 VIP</button>` : ''}
+                            ${vip
+                              ? `<a class="btn btn-primary" style="flex:none; min-width:132px;" href="${escapeHtml(e.directVipUrl || dlUrl)}" target="_blank" rel="noopener">⚡ Tải Gốc VIP</a>`
+                              : `<button class="btn btn-primary" style="flex:none; min-width:132px;" onclick="openExecutorGate('${escapeHtml(e.id)}')">${dlLabel}</button>
+                                 <button class="btn btn-vip" style="flex:none;" onclick="switchTab('vip')" title="Tải gốc 1 chạm không cần làm bước">👑 VIP</button>`
+                            }
                           </div>
                         </div>
                       `;
@@ -1727,9 +1732,11 @@
     function openScriptGate(scriptId) {
       const s = state.scripts.find(x => x.id === scriptId);
       if (!s) return;
+      state.gateMode = 'script';
       state.activeScript = s;
-      // Keep direct shareable URL (?script=...) in address bar
+      state.activeExecutor = null;
       const nextUrl = new URL(location.href);
+      nextUrl.searchParams.delete('executor');
       nextUrl.searchParams.set('script', s.id);
       history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
 
@@ -1743,12 +1750,13 @@
       } else {
         covWrap.classList.add('hidden');
       }
-      document.getElementById('gateFeatures').innerHTML = s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('');
+      document.getElementById('gateFeatures').innerHTML = (s.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
       const soc = (state.config && state.config.social) || {};
       document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
       document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
       document.getElementById('lbl-telegram').textContent = '3. ' + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
+      document.getElementById('step-telegram').classList.remove('hidden');
 
       const vip = isVipActive();
       document.getElementById('gateVipUnlocked').classList.toggle('hidden', !vip);
@@ -1761,11 +1769,50 @@
       document.getElementById('scriptGateModal').classList.add('open');
     }
 
+    function openExecutorGate(execId) {
+      const e = state.executors.find(x => x.id === execId);
+      if (!e) return;
+      if (isVipActive()) {
+        window.open(e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal, '_blank', 'noopener');
+        return;
+      }
+      state.gateMode = 'executor';
+      state.activeExecutor = e;
+      state.activeScript = null;
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.delete('script');
+      nextUrl.searchParams.set('executor', e.id);
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+
+      document.getElementById('gateGameBadge').textContent = `⚡ ${e.platform} · ${e.version}${e.unc ? ' · ' + e.unc : ''}`;
+      document.getElementById('gateScriptTitle').textContent = e.name;
+      const covWrap = document.getElementById('gateCoverWrap');
+      const covImg = document.getElementById('gateCoverImg');
+      if (e.imageUrl) {
+        covImg.src = e.imageUrl;
+        covWrap.classList.remove('hidden');
+      } else {
+        covWrap.classList.add('hidden');
+      }
+      document.getElementById('gateFeatures').innerHTML = (e.highlights || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+
+      const soc = (state.config && state.config.social) || {};
+      document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
+      document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
+      document.getElementById('step-telegram').classList.add('hidden');
+
+      document.getElementById('gateVipUnlocked').classList.add('hidden');
+      document.getElementById('gateFreeWrap').classList.remove('hidden');
+      refreshGateStepsUi();
+      document.getElementById('scriptGateModal').classList.add('open');
+    }
+
     function closeScriptGate() {
       document.getElementById('scriptGateModal').classList.remove('open');
       const nextUrl = new URL(location.href);
-      if (nextUrl.searchParams.has('script')) {
+      if (nextUrl.searchParams.has('script') || nextUrl.searchParams.has('executor')) {
         nextUrl.searchParams.delete('script');
+        nextUrl.searchParams.delete('executor');
         history.replaceState(null, '', nextUrl.pathname + (nextUrl.search || '') + '#' + state.tab);
       }
     }
@@ -1775,7 +1822,8 @@
     }
 
     function refreshGateStepsUi() {
-      const keys = ['tiktok', 'youtube', 'telegram'];
+      const keys = state.gateMode === 'executor' ? ['tiktok', 'youtube'] : ['tiktok', 'youtube', 'telegram'];
+      const total = keys.length;
       let doneCount = 0;
       keys.forEach(k => {
         const done = Boolean(state.socialDone[k]);
@@ -1795,16 +1843,20 @@
         }
       });
 
-      document.getElementById('gateProgressLabel').textContent = `${doneCount}/3 bước`;
-      document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / 3) * 100)}%`;
+      document.getElementById('gateProgressLabel').textContent = `${doneCount}/${total} bước`;
+      document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
 
       const finalBtn = document.getElementById('gateFinalBtn');
-      if (doneCount >= 3) {
+      if (doneCount >= total) {
         finalBtn.disabled = false;
-        finalBtn.textContent = '🚀 Mở Khóa & Lấy Script Ngay';
+        finalBtn.textContent = state.gateMode === 'executor'
+          ? '🚀 Mở Khóa & Tải Executor Ngay'
+          : '🚀 Mở Khóa & Lấy Script Ngay';
       } else {
         finalBtn.disabled = true;
-        finalBtn.textContent = `🔒 Hoàn thành 3 bước trên để mở khóa Script (${doneCount}/3)`;
+        finalBtn.textContent = state.gateMode === 'executor'
+          ? `🔒 Hoàn thành ${total} bước trên để mở khóa link tải (${doneCount}/${total})`
+          : `🔒 Hoàn thành ${total} bước trên để mở khóa Script (${doneCount}/${total})`;
       }
     }
 
@@ -1841,6 +1893,20 @@
     }
 
     function proceedGateDownload() {
+      if (state.gateMode === 'executor') {
+        if (!state.activeExecutor) return;
+        const doneExec = ['tiktok', 'youtube'].every(k => Boolean(state.socialDone[k]));
+        if (!doneExec && !isVipActive()) {
+          showToast('Vui lòng hoàn thành đủ 2 bước xác nhận trước');
+          return;
+        }
+        const e = state.activeExecutor;
+        const dlUrl = isVipActive()
+          ? (e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal)
+          : (state.region === 'vn' ? (e.downloadUrlVn || e.downloadUrlGlobal) : (e.downloadUrlGlobal || e.downloadUrlVn));
+        window.open(dlUrl, '_blank', 'noopener');
+        return;
+      }
       if (!state.activeScript) return;
       const doneAll = ['tiktok', 'youtube', 'telegram'].every(k => Boolean(state.socialDone[k]));
       if (!doneAll && !isVipActive()) {
@@ -2083,12 +2149,16 @@
           verifyKeyWithServer(state.vipKey, true);
         }
 
-        // Direct deep-link support: ?script=bf-realkid-hub opens that exact script gate immediately
+        // Direct deep-link support: ?script=... or ?executor=...
         const params = new URLSearchParams(location.search);
         const directScriptId = params.get('script');
+        const directExecId = params.get('executor');
         if (directScriptId && state.scripts.some(x => x.id === directScriptId)) {
           switchTab('scripts');
           openScriptGate(directScriptId);
+        } else if (directExecId && state.executors.some(x => x.id === directExecId)) {
+          switchTab('executors');
+          openExecutorGate(directExecId);
         } else {
           const hash = (location.hash || '').replace('#', '');
           if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
